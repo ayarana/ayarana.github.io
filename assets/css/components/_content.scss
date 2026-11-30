@@ -29,6 +29,8 @@
     }
 
     .tags {
+        text-align: left;
+
         .tag {
             background-color: var(--base-tag-color);
             display: inline-block;
@@ -73,6 +75,36 @@
         color: var(--muted-color);
         font-family: var(--tag-font);
         letter-spacing: -0.02em;
+    }
+
+    code {
+        font-family: var(--tag-font);
+        font-size: 0.86em;
+        background-color: var(--inline-code-bg);
+        padding: 1px 6px;
+        border-radius: 4px;
+    }
+
+    pre code,
+    .highlight code {
+        background: none;
+        padding: 0;
+        border-radius: 0;
+        font-size: inherit;
+    }
+
+    .mermaid {
+        text-align: center;
+        margin: 1.5rem 0;
+    }
+
+    .mermaid svg {
+        max-width: 100%;
+        height: auto;
+    }
+
+    div.highlighter-rouge {
+        margin: 1.5rem 0;
     }
 
     .reply {

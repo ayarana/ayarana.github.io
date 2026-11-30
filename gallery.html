@@ -1,0 +1,33 @@
+---
+---
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>gallery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Monoton&family=Permanent+Marker&family=Silkscreen&family=Special+Elite&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="pages.css">
+</head>
+
+<body class="p-gallery" style="margin:0;padding:0 0 40px 0">
+
+    <div class="galeria">
+{% assign texturas = "pattern8.png,pattern5.png,pattern3.png,pattern6.png,pattern107.gif,pattern51.gif,pattern18.jpg" | split: "," %}
+{% assign arquivos = site.static_files | where_exp: "f", "f.path contains '/gallery/'" | where_exp: "f", "f.extname == '.gif' or f.extname == '.png' or f.extname == '.jpg' or f.extname == '.jpeg' or f.extname == '.webp'" | sort: "modified_time" | reverse %}
+{% for f in arquivos %}
+{% assign legenda = site.data.ayarana_gallery[f.name] %}
+{% unless legenda %}{% assign legenda = f.basename | replace: "-", " " | replace: "_", " " %}{% endunless %}
+{% assign n = forloop.index0 | modulo: 7 %}
+        <div class="foto"><div class="quadro" style="background-image:url(imgs/tex/{{ texturas[n] }})"><img src="gallery/{{ f.name }}" alt="{{ legenda | escape }}"></div>{{ legenda | escape }}</div>
+{% endfor %}
+{% if arquivos.size == 0 %}
+        <div class="foto vazio">
+            <div class="vazio-texto">nothing here yet.<br>come back soon!</div>
+        </div>
+{% endif %}
+    </div>
+
+</body>
+
+</html>

@@ -20,6 +20,7 @@
     --inverse-text-color: #eee;
     --link-line-color: #ccc;
     --code-bg-color: #1e1e1e;
+    --inline-code-bg: #e8e5d9;
 
     // width and height
     --base-content-width: 642px;
@@ -36,6 +37,7 @@
     --muted-color: #9a968c;
     --base-tag-color: #333;
     --link-line-color: #555;
+    --inline-code-bg: #2d2d2a;
 }
 
 @media (max-width: 640px) {

@@ -15,6 +15,7 @@
   --inverse-text-color: #eee;
   --link-line-color: #ccc;
   --code-bg-color: #1e1e1e;
+  --inline-code-bg: #e8e5d9;
   --base-content-width: 642px;
   --content-padding-y: 2rem;
   --content-padding-x: 1rem;
@@ -29,6 +30,7 @@
   --muted-color: #9a968c;
   --base-tag-color: #333;
   --link-line-color: #555;
+  --inline-code-bg: #2d2d2a;
 }
 
 @media (max-width: 640px) {
@@ -112,6 +114,9 @@ header .menu .theme-toggle {
   font-size: var(--tag-font-size);
   color: var(--muted-color);
 }
+.content .tags {
+  text-align: left;
+}
 .content .tags .tag {
   background-color: var(--base-tag-color);
   display: inline-block;
@@ -149,6 +154,31 @@ header .menu .theme-toggle {
   color: var(--muted-color);
   font-family: var(--tag-font);
   letter-spacing: -0.02em;
+}
+.content code {
+  font-family: var(--tag-font);
+  font-size: 0.86em;
+  background-color: var(--inline-code-bg);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+.content pre code,
+.content .highlight code {
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  font-size: inherit;
+}
+.content .mermaid {
+  text-align: center;
+  margin: 1.5rem 0;
+}
+.content .mermaid svg {
+  max-width: 100%;
+  height: auto;
+}
+.content div.highlighter-rouge {
+  margin: 1.5rem 0;
 }
 .content .reply {
   margin-top: 3rem;

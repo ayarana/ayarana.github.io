@@ -1,29 +1,192 @@
----
-layout: default
-title: sobre
-permalink: /sobre/
----
+<style>
+    body {
+        background-color: #1b1b1b;
+    }
 
-<section class="content">
-    <h1>Sobre</h1>
-    <p>
-        Oi, eu sou a Anayara Yarana e este é o meu blog, bastante focado nos meus estudos, especialmente na área de cibersegurança, sem deixar de fora outros interesses, que são vários.
-    </p>
+    a,
+    a:visited {
+        color: #ffff00;
+        text-decoration: none;
+        font-weight: bold;
+    }
 
-    <p>
-        Sou analista de cibersegurança há 3 anos. Iniciei essa jornada como trainee em Segurança Ofensiva na <a href="https://site.pacificsec.com/" target="_blank" rel="noopener">Pacific</a>, onde passei a atuar como analista, oferecendo consultoria para empresas nacionais e internacionais.
-    </p>
+    .top {
+        margin: 30px auto 20px auto;
+        width: 80%;
+        font-family: "Courier New", Courier, monospace;
+        font-size: 19px;
+        text-transform: uppercase;
+        color: white;
+    }
 
-    <p>
-        Atualmente trabalho de forma mais abrangente com AppSec na <a href="https://www.madeiramadeira.com.br/landing/confiavel" target="_blank" rel="noopener">MadeiraMadeira</a>, não apenas com pentests internos, mas sobretudo com foco em gestão de vulnerabilidades e no desenvolvimento de aplicações que auxiliam na mensuração de risco dos ativos da empresa.
-    </p>
+    .lastupdated {
+        display: inline;
+        float: right;
+        color: #bdabab;
+    }
 
-    <p>
-        Sou bacharela em Design Digital e tecnóloga em Análise e Desenvolvimento de Sistemas pela <a href="https://www.pucpr.br/" target="_blank" rel="noopener">PUCPR</a>.
-    </p>
+    .statusitems {
+        display: flex;
+        margin: 6px 2px;
+        height: 75px;
+        justify-content: space-between;
+        gap: 20px;
+        text-transform: none;
+    }
 
-    <ul>
-        <li><a href="https://www.linkedin.com/in/yarana/" target="_blank">LinkedIn</a></li>
-        <li><a href="https://github.com/ayarana">Github</a></li>
-    </ul>
-</section>
+    .statusitems>div {
+        box-shadow: 2px 2px 0 #312454;
+
+    }
+
+    .icon {
+        width: 75px;
+        border-radius: 7px 0 7px 7px;
+        background-color: #575065;
+    }
+
+    .emote {
+        position: absolute;
+    }
+
+    .emote img {
+        max-width: 45px;
+        max-height: 65px;
+    }
+
+    .emoteribbon {
+        margin-top: 50px;
+        width: 76px;
+        height: 20px;
+        background-color: #312454;
+    }
+
+    .status {
+        flex: 80%;
+        padding: 6px;
+        border-radius: 7px;
+        background-color: #575065;
+        color: #dcd5d1;
+    }
+
+    .main-box {
+        width: 80%;
+        margin: 20px auto;
+        padding: 20px;
+        background-color: #575065;
+        background-image: url(imgs/1003.GIF);
+        border-radius: 7px;
+        color: #dcd5d1;
+        font-family: "Courier New", Courier, monospace;
+        font-size: 24px;
+        font-weight: bold;
+        box-shadow: 4px 4px 0 #312454;
+        box-sizing: border-box;
+        overflow: auto;
+    }
+
+    .main-box img {
+        max-width: 80%;
+    }
+
+    .main-box p {
+        line-height: 1.0 !important;
+        margin-top: 0 !important;
+        margin-bottom: 20px !important;
+        display: block;
+    }
+
+    .main-box h2 {
+        font-size: 42px;
+        line-height: 1.1 !important;
+        margin-top: 0 !important;
+        margin-bottom: 15px !important;
+        padding-bottom: 10px;
+
+    }
+
+    .main-box p,
+    .main-box h2 {
+        -webkit-text-stroke: 1px #000;
+        text-shadow: 2px 2px 0px #000;
+    }
+
+
+    .img-right {
+        float: right;
+        margin-left: 5px;
+        margin-bottom: 5px;
+
+    }
+
+    .clearfix::after {
+        content: "";
+        clear: both;
+        display: table;
+    }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Monoton&family=Permanent+Marker&family=Silkscreen&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pages.css">
+
+<body class="p-about">
+    <div class="top">
+        Status
+        <div class="lastupdated">Updated Today</div>
+
+        <div class="statusitems">
+            <div class="icon">
+                <div class="emote">
+                    <img src="imgs/cool.png" style="scale: 3; margin: 28px 28px;">
+                </div>
+                <div class="emoteribbon">
+
+                </div>
+            </div>
+
+            <div class="status">
+                Don't forget to secure your beefbrain shield pro!!! Copy the one in the sidebar to stay protected!
+            </div>
+        </div>
+    </div>
+    <div class="main-box">
+        <center>
+            <img src="imgs/pizza-dance.gif" width="130px">
+            <img src="imgs/pizza-dance.gif" width="130px">
+        </center>
+        <br>
+        <center><img src="imgs/purpleblood.gif"></center><br>
+
+        <img src="imgs/gumshoe-gooper-hypnospace-outlaw.gif" class="img-right" width="30%">
+        <p>Hi, I'm Anayara Yarana and this is my blog, mostly focused on my studies, especially in cybersecurity, without leaving out my other interests, which are many.</p>
+        <p>I've been a cybersecurity analyst for 3 years. I started this journey as an Offensive Security trainee at <a href="https://site.pacificsec.com/" target="_blank" rel="noopener">Pacific</a>, where I became an analyst, providing consulting for national and international companies.</p>
+        <p>I currently work more broadly with AppSec at <a href="https://www.madeiramadeira.com.br/landing/confiavel" target="_blank" rel="noopener">MadeiraMadeira</a>, not only with internal pentests, but mainly focused on vulnerability management and on developing applications that help measure the risk of the company's assets.</p>
+        <p>I hold a bachelor's degree in Digital Design and a technologist degree in Systems Analysis and Development from <a href="https://www.pucpr.br/" target="_blank" rel="noopener">PUCPR</a>.</p>
+        <p><a href="https://www.linkedin.com/in/yarana/" target="_blank">LinkedIn</a> &middot; <a href="https://github.com/ayarana">Github</a></p>
+        <br>
+        <center><img src="imgs/Inspiration_28181.gif" width="40%"> </center>
+        <center>and credits</center><br>
+        <p>- <a href="https://melonking.net/melon?z=/home" target="_blank">melonking</a> - Many of the patterns/backgrounds I use are from their collection.</p>
+        <p>- <a href="https://lu.tiny-universes.net/index2.html" target="_blank">lu's tiny universe</a></p>
+        <p>- <a href="https://infini.gay/home" target="_blank">infini hub</a></p>
+        <p>- <a href="https://www.hypnospace.net/" target="_blank">hypnospace outlaw</a> - one of my fav games.</p>
+        <p>- <a href="https://flegia.neocities.org/" target="_blank">hypnospace outlaw base theme</a></p>
+        <p>- <a href="https://gifcities.org/" target="_blank">gifcities</a></p>
+        <p>- SGI Indy photo from <a href="https://www.thevintagecomputer.de/" target="_blank">thevintagecomputer.de</a> - cut out, monitor only.</p>
+
+        <br />
+        <center><img src="imgs/purpleblood.gif"></center><br>
+
+        <center><a href="https://alcestmusic.com/" target="_blank"><img src="imgs/alcest.gif"></a><br>
+            <span style="color: greenyellow;">my fav band!!!</span>
+        </center>
+        <br>
+        <center><img src="imgs/u0axe6.png" width="400px"></center><br>
+
+        <center><iframe width="468" height="60" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" style="border:none"
+                src="https://hbaguette.neocities.org/bannerlink/embed.html" name="bannerlink"></iframe></center>
+
+    </div>
+
+</body>

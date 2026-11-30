@@ -6,3 +6,11 @@ author: Anayara Yarana
 
 plugins:
   - jekyll-feed
+
+permalink: /log/:year/:month/:day/:title:output_ext
+
+exclude:
+  - supabase.sql
+  - supabase-admin-uid.sql
+  - README.md
+  - LICENSE

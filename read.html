@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>notes</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0 0 40px 0;
+            background-color: #1b1b1b;
+            background-image: url(imgs/1003.GIF);
+            color: #dcd5d1;
+            font-family: "Courier New", Courier, monospace;
+        }
+
+        .back {
+            width: 86%;
+            max-width: 900px;
+            margin: 24px auto 0 auto;
+            font-size: 18px;
+        }
+
+        a,
+        a:visited {
+            color: #7ccbd5;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a:hover {
+            color: #ff99ff;
+            text-shadow: 0 0 8px #ff99ff;
+        }
+
+        .paper {
+            width: 86%;
+            max-width: 900px;
+            margin: 16px auto;
+            padding: 24px 30px;
+            box-sizing: border-box;
+            background: rgba(25, 22, 35, 0.93);
+            border-radius: 7px;
+            box-shadow: 4px 4px 0 #312454;
+            font-size: 17px;
+            line-height: 1.55;
+            overflow-wrap: break-word;
+        }
+
+        .paper h1 {
+            font-size: 34px;
+            line-height: 1.15;
+            margin: 0 0 8px 0;
+            color: #ffff88;
+            text-shadow: 2px 2px 0 #000;
+        }
+
+        .paper h2 {
+            font-size: 26px;
+            margin: 1.6em 0 0.5em 0;
+            color: #7ccbd5;
+        }
+
+        .paper h3,
+        .paper h4 {
+            font-size: 20px;
+            margin: 1.4em 0 0.4em 0;
+            color: #ff99ff;
+        }
+
+        .by {
+            color: #bdabab;
+            margin-bottom: 1.6em;
+        }
+
+        .paper p,
+        .paper li {
+            margin: 0 0 1em 0;
+        }
+
+        .paper img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            margin: 1em auto;
+            border: 1px solid #312454;
+        }
+
+        .paper figure {
+            margin: 1em 0;
+        }
+
+        .paper figcaption {
+            text-align: center;
+            color: #bdabab;
+        }
+
+        .paper blockquote {
+            margin: 1em 0;
+            padding: 0 0 0 16px;
+            border-left: 4px solid #ff99ff;
+            color: #fff;
+        }
+
+        .paper code {
+            color: #9efff9;
+        }
+
+        .paper pre {
+            background: #14111c;
+            border: 1px solid #312454;
+            padding: 12px 14px;
+            overflow-x: auto;
+            line-height: 1.4;
+            font-size: 15px;
+        }
+
+        .paper pre code {
+            color: #dcd5d1;
+        }
+
+        .paper table {
+            border-collapse: collapse;
+            display: block;
+            overflow-x: auto;
+        }
+
+        .paper th,
+        .paper td {
+            border: 1px solid #312454;
+            padding: 4px 10px;
+        }
+
+        .paper .mermaid {
+            text-align: center;
+            margin: 1em 0;
+            overflow-x: auto;
+        }
+
+        .reply {
+            margin-top: 2em;
+            padding-top: 1em;
+            border-top: 1px dashed #575065;
+        }
+
+        .highlight .c, .highlight .c1, .highlight .cm, .highlight .cs, .highlight .cd, .highlight .ch, .highlight .cpf { color: #8a8399; }
+        .highlight .k, .highlight .kd, .highlight .kn, .highlight .kr, .highlight .kc, .highlight .kt, .highlight .kp, .highlight .ow { color: #ff99ff; }
+        .highlight .s, .highlight .s1, .highlight .s2, .highlight .sa, .highlight .sb, .highlight .sc, .highlight .sd, .highlight .sh, .highlight .si, .highlight .sx, .highlight .sr, .highlight .ss { color: #ffff88; }
+        .highlight .se { color: #ffd98a; }
+        .highlight .m, .highlight .mi, .highlight .mh, .highlight .mf, .highlight .mb, .highlight .mo, .highlight .il { color: #7afcff; }
+        .highlight .nf, .highlight .nb, .highlight .nc, .highlight .nn, .highlight .fm, .highlight .bp { color: #ffc2dc; }
+        .highlight .nt, .highlight .na, .highlight .nd, .highlight .no { color: #ff99ff; }
+        .highlight .nv, .highlight .vi, .highlight .vg, .highlight .vc { color: #9efff9; }
+        .highlight .o, .highlight .p, .highlight .pi { color: #dcd5d1; }
+        .highlight .err, .highlight .gd { color: #ff7eb9; }
+        .highlight .gi { color: #9efff9; }
+    </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Monoton&family=Permanent+Marker&family=Silkscreen&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pages.css">
+</head>
+
+<body class="p-read">
+
+    <div class="back"><a href="notes.html">&laquo; notes</a></div>
+    <article class="paper" id="post"></article>
+
+    <script src="posts.js"></script>
+    <script>
+        if (window.top === window) {
+            location.replace("/#post/" + location.hash.replace(/^#\/?/, ""));
+        }
+        const el = document.getElementById("post");
+        let mermaidModule = null;
+
+        const escapeHtml = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+        function renderDiagrams(root) {
+            const blocks = [...root.querySelectorAll(".language-mermaid")];
+            if (!blocks.length) return;
+            const diagrams = blocks.map(block => {
+                const div = document.createElement("div");
+                div.className = "mermaid";
+                div.textContent = block.textContent.trim();
+                (block.closest("pre") || block).replaceWith(div);
+                return div;
+            });
+            mermaidModule = mermaidModule || import("https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.esm.min.mjs");
+            mermaidModule.then(mod => {
+                mod.default.initialize({ startOnLoad: false, theme: "dark" });
+                mod.default.run({ nodes: diagrams });
+            });
+        }
+
+        function render() {
+            const slug = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
+            const post = POSTS.find(p => p.slug === slug);
+            if (!post) {
+                document.title = "notes";
+                el.innerHTML = "<h1>not found</h1><p>This note does not exist. <a href=\"notes.html\">Back to the notes</a>.</p>";
+                return;
+            }
+            document.title = post.title;
+            const tags = post.tags.map(t => "<a href=\"tags.html#" + encodeURIComponent(t) + "\">#" + escapeHtml(t) + "</a>").join(" ");
+            const subject = encodeURIComponent("Re: " + post.title);
+            el.innerHTML =
+                "<h1>" + escapeHtml(post.title) + "</h1>" +
+                "<div class=\"by\">" + post.date + " &middot; " + tags + "</div>" +
+                post.html +
+                "<p class=\"reply\"><a href=\"mailto:hello@ayarana.com?subject=" + subject + "\">Reply to this post by email</a></p>";
+            window.scrollTo(0, 0);
+            renderDiagrams(el);
+        }
+
+        window.addEventListener("hashchange", render);
+        render();
+    </script>
+
+</body>
+
+</html>

@@ -1,28 +1,233 @@
----
-layout: default
-title: Yarana's Log
-lang: pt-br
----
+<!DOCTYPE html>
+<html lang="en">
 
-{% assign meses = "janeiro,fevereiro,março,abril,maio,junho,julho,agosto,setembro,outubro,novembro,dezembro" | split: "," %}
+<head>
+    <meta charset="UTF-8">
+    <title>//..Ayarana..//</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="imgs/favicon-pc.png">
+    <link rel="shortcut icon" href="imgs/favicon-pc.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bungee+Shade&family=Gochi+Hand&family=Monoton&family=Permanent+Marker&family=Pirata+One&family=Rye&family=Silkscreen:wght@400;700&family=Special+Elite&display=swap"
+        rel="stylesheet">
+    <script>
+        var space = " ";
+        var speed = "150";
+        var pos = 0;
+        var msg = "ayarana";
+        function Scroll() {
+            document.title = msg.substring(pos, msg.length) + space + msg.substring(0, pos);
+            pos++;
+            if (pos > msg.length) pos = 0;
+            window.setTimeout("Scroll()", speed);
+        }
+        window.onload = function () {
+            Scroll();
+        };
 
-{% for post in site.posts limit:5 %}
+        function showMusicAlert() {
+            var status = document.getElementById("music-status");
+            status.style.display = "block";
 
-<article class="content">
-  <h1><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h1>
+            setTimeout(function () {
+                status.style.display = "none";
+            }, 3000);
+        }
+    </script>
+</head>
 
-  {% assign m = post.date | date: "%-m" | minus: 1 %}
-  <time datetime="{{ post.date | date_to_xmlschema }}">
-    {{ post.date | date: "%-d" }} de {{ meses[m] }} de {{ post.date | date: "%Y" }}
-  </time>
+<body>
 
-  <div class="tags">
-    {% for tag in post.tags %}
-    <a href="{{ '/tags/' | relative_url }}#{{ tag | slugify }}" class="tag">#{{ tag }}</a>
-    {% endfor %}
-  </div>
+    <div class="pequena" id="pequena">
+        <div class="pequena-caixa">
+            <h1>sorry!</h1>
+            <p>this site does not fit on a screen this small.</p>
+            <p>open it on a bigger screen, or visit the simple version instead:</p>
+            <p><a href="/log/">the normal blog &raquo;</a></p>
+        </div>
+    </div>
 
-  <p>{{ post.description }}</p>
+    <div class="container">
+        <nav class="sidebar">
+            <div class="topo">
+                <div class="logo">AYARANA</div>
+                <div class="lema">the monitor is watching</div>
+            </div>
 
-</article>
-{% endfor %}
+            <div class="colagem">
+                <img src="imgs/header.gif" class="a1" alt="">
+                <img src="imgs/rainbar.gif" class="a3" alt="">
+            </div>
+
+            <ul class="botoes">
+                <li><a class="b1" href="home.html" target="monitor"><img src="imgs/home1.gif" alt="">home</a></li>
+                <li><a class="b2" href="about.html" target="monitor"><img src="imgs/6HKBQEXEMXDXHVRHIQUB7F2K4LXHR4O3.gif" alt="">about</a></li>
+                <li><a class="b3" href="notes.html" target="monitor"><img src="imgs/addbook.gif" alt="">notes</a></li>
+                <li><a class="b4" href="gallery.html" target="monitor"><img src="imgs/icone-gallery.gif" alt="">gallery</a></li>
+                <li><a class="b5" href="guestbook.html" target="monitor"><img src="imgs/icone-guests.gif" alt="">guests</a></li>
+                <li><a class="b6" href="/log/" target="_top"><img src="imgs/angel2.gif" alt="">normie</a></li>
+            </ul>
+
+            <div class="musica">
+                <a href="javascript:void(0)" onclick="showMusicAlert()" style="text-decoration: none;">
+                    <img src="imgs/radio5.gif" alt="Radio" class="radio-gif">
+                    <p class="music-text">Click to listen to music</p>
+                </a>
+
+                <div id="music-status"
+                    style="display: none; color: #ff0000; font-size: 18px; margin-top: 10px; font-weight: bold;">
+                    Under Construction: Player not working yet!
+                </div>
+                <img src="imgs/music.gif" alt="">
+            </div>
+        </nav>
+
+        <main class="content">
+            <iframe name="monitor" frameborder="0"></iframe>
+            <img class="moldura-monitor" src="imgs/monitor-colado.png" alt="">
+            <button class="power" id="power" type="button" title="power" aria-label="power"></button>
+            <button class="religar" id="religar" type="button">[ power on ]</button>
+        </main>
+
+        <aside class="direita">
+            <div class="perdida">
+                lost?
+                <a href="sitemap.html" target="monitor"><img src="imgs/Sitemap_27025.gif" alt="Sitemap"></a>
+            </div>
+
+            <center>
+                <iframe width="90" height="290" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" style="border:none; overflow: hidden;"
+                    src="https://dogspit.nekoweb.org/sidelink.html" name="sidelink"></iframe>
+            </center>
+
+            <center>
+                <img src="imgs/3EAKEWMFEOSEQ3LHTR3EXRX5WRT6275B.gif" width="110" alt="">
+                <img src="imgs/Jupiter_is_t_07005.gif" width="120" alt="">
+                <img src="imgs/best_planet_08332.gif" width="120" alt="">
+            </center>
+
+            <center>
+                <img src="imgs/beefbrain-hypnospace-outlaw-3978476484.gif" class="adesivo" style="--r: 2deg" width="160" alt="">
+            </center>
+
+            <center>
+                <br>
+                <img src="imgs/beefbrain.png" class="adesivo" style="--r: -3deg" width="160" alt="">
+            </center>
+
+            <div class="selos">
+                <span class="selo s1">best viewed with: your eyes</span>
+            </div>
+        </aside>
+    </div>
+
+    <script>
+        (function () {
+            var corpo = document.body;
+            var tela = document.querySelector('iframe[name="monitor"]');
+            var espera = null;
+            var NOMES = { about: "about.html", notes: "notes.html", gallery: "gallery.html", guests: "guestbook.html", sitemap: "sitemap.html", tags: "tags.html" };
+            function destinoDoHash() {
+                var h = location.hash.replace(/^#\/?/, "");
+                if (!h) return "home.html";
+                if (h.indexOf("post/") === 0) return "read.html#/" + h.slice(5);
+                return NOMES[h] || "home.html";
+            }
+            function hashDaPagina() {
+                try {
+                    var l = tela.contentWindow.location;
+                    var f = l.pathname.split("/").pop();
+                    if (f === "espaco.html") return null;
+                    if (f === "read.html") return "post/" + l.hash.replace(/^#\/?/, "");
+                    for (var k in NOMES) if (NOMES[k] === f) return k;
+                    return "";
+                } catch (e) {
+                    return null;
+                }
+            }
+            function atualizarLink() {
+                var h = hashDaPagina();
+                if (h === null) return;
+                try {
+                    history.replaceState(null, "", location.pathname + location.search + (h ? "#" + h : ""));
+                } catch (e) {}
+            }
+            tela.src = destinoDoHash();
+            window.addEventListener("hashchange", function () {
+                if (corpo.classList.contains("espaco")) return;
+                if (location.hash.replace(/^#/, "") === hashDaPagina()) return;
+                tela.src = destinoDoHash();
+            });
+            function marcar() {
+                try {
+                    tela.contentDocument.documentElement.classList.toggle("espaco", corpo.classList.contains("espaco"));
+                } catch (e) {}
+                tela.style.visibility = "visible";
+            }
+            function observar() {
+                try {
+                    var anterior = tela.contentDocument;
+                    tela.contentWindow.addEventListener("pagehide", function () {
+                        if (!corpo.classList.contains("espaco")) return;
+                        tela.style.visibility = "hidden";
+                        clearInterval(espera);
+                        espera = setInterval(function () {
+                            try {
+                                var d = tela.contentDocument;
+                                if (d !== anterior && d && d.documentElement && d.body) {
+                                    clearInterval(espera);
+                                    marcar();
+                                }
+                            } catch (e) {
+                                clearInterval(espera);
+                                tela.style.visibility = "visible";
+                            }
+                        }, 20);
+                    });
+                } catch (e) {}
+            }
+            tela.addEventListener("load", function () {
+                clearInterval(espera);
+                marcar();
+                observar();
+                atualizarLink();
+            });
+            function desligar() {
+                if (corpo.classList.contains("desligando") || corpo.classList.contains("espaco")) return;
+                corpo.classList.add("desligando");
+                setTimeout(function () {
+                    tela.style.visibility = "hidden";
+                    corpo.classList.add("espaco");
+                    corpo.classList.remove("desligando");
+                    tela.src = "espaco.html";
+                }, 1600);
+            }
+            function ligar() {
+                if (!corpo.classList.contains("espaco")) return;
+                corpo.classList.remove("espaco");
+                corpo.classList.add("ligando");
+                tela.src = "home.html";
+                setTimeout(function () {
+                    corpo.classList.remove("ligando");
+                }, 1400);
+            }
+            document.getElementById("power").addEventListener("click", desligar);
+            document.getElementById("religar").addEventListener("click", ligar);
+            window.addEventListener("message", function (e) {
+                if (e.data === "ayarana-desligar") desligar();
+            });
+            document.querySelectorAll('a[href="home.html"]').forEach(function (a) {
+                a.addEventListener("click", function (e) {
+                    if (corpo.classList.contains("espaco")) {
+                        e.preventDefault();
+                        ligar();
+                    }
+                });
+            });
+        })();
+    </script>
+</body>
+
+</html>

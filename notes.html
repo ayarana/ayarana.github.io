@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>notes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Monoton&family=Permanent+Marker&family=Silkscreen&family=Special+Elite&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="pages.css">
+    <link rel="stylesheet" href="notas.css">
+</head>
+
+<body class="p-notes" style="margin:0;padding:0 0 40px 0">
+
+    <div class="barra-tags"><a class="rss" href="/feed.xml" target="_blank">rss</a> <a href="tags.html">browse by tags &raquo;</a></div>
+
+    <div class="quadros" id="notas"></div>
+
+    <script src="posts.js"></script>
+    <script src="notas.js"></script>
+    <script>
+        desenharNotas(document.getElementById("notas"), POSTS, "no notes yet :)");
+    </script>
+
+</body>
+
+</html>

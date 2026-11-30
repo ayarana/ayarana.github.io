@@ -39,6 +39,11 @@
 </head>
 
 <body>
+    <script>
+        if (/^#\/?(post\/.+|about|notes|gallery|guests|sitemap|tags)$/.test(location.hash)) {
+            document.body.classList.add("espaco");
+        }
+    </script>
 
     <div class="pequena" id="pequena">
         <div class="pequena-caixa">
@@ -154,11 +159,21 @@
                     history.replaceState(null, "", location.pathname + location.search + (h ? "#" + h : ""));
                 } catch (e) {}
             }
+            if (corpo.classList.contains("espaco")) tela.style.visibility = "hidden";
             tela.src = destinoDoHash();
             window.addEventListener("hashchange", function () {
-                if (corpo.classList.contains("espaco")) return;
                 if (location.hash.replace(/^#/, "") === hashDaPagina()) return;
-                tela.src = destinoDoHash();
+                var destino = destinoDoHash();
+                if (destino === "home.html") {
+                    if (corpo.classList.contains("espaco")) ligar();
+                    else tela.src = destino;
+                    return;
+                }
+                if (!corpo.classList.contains("espaco")) {
+                    tela.style.visibility = "hidden";
+                    corpo.classList.add("espaco");
+                }
+                tela.src = destino;
             });
             function marcar() {
                 try {

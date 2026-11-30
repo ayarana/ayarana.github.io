@@ -23,7 +23,7 @@
     position: relative;
     padding: 22px 20px 20px 20px;
     border: 38px solid transparent;
-    border-image: url('imgs/frames/ouro.png') 87 / 38px stretch;
+    border-image: url('/imgs/frames/ouro.png') 87 / 38px stretch;
     background: transparent;
     filter: drop-shadow(8px 8px 0 rgba(0, 0, 0, 0.75));
     transition: transform 0.2s;
@@ -40,27 +40,27 @@
 }
 
 .quadro-nota:nth-child(6n+1) .moldura-nota {
-    border-image: url('imgs/frames/ouro.png') 87 / 38px stretch;
+    border-image: url('/imgs/frames/ouro.png') 87 / 38px stretch;
 }
 
 .quadro-nota:nth-child(6n+2) .moldura-nota {
-    border-image: url('imgs/frames/madeira.png') 75 / 38px stretch;
+    border-image: url('/imgs/frames/madeira.png') 75 / 38px stretch;
 }
 
 .quadro-nota:nth-child(6n+3) .moldura-nota {
-    border-image: url('imgs/frames/magenta.png') 72 / 38px stretch;
+    border-image: url('/imgs/frames/magenta.png') 72 / 38px stretch;
 }
 
 .quadro-nota:nth-child(6n+4) .moldura-nota {
-    border-image: url('imgs/frames/xadrez.png') 68 / 38px stretch;
+    border-image: url('/imgs/frames/xadrez.png') 68 / 38px stretch;
 }
 
 .quadro-nota:nth-child(6n+5) .moldura-nota {
-    border-image: url('imgs/frames/creme.png') 92 / 38px stretch;
+    border-image: url('/imgs/frames/creme.png') 92 / 38px stretch;
 }
 
 .quadro-nota:nth-child(6n) .moldura-nota {
-    border-image: url('imgs/frames/coral.png') 65 / 38px stretch;
+    border-image: url('/imgs/frames/coral.png') 65 / 38px stretch;
 }
 
 .quadro-nota:nth-child(6n+5) .moldura-nota::before {

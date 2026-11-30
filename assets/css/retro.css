@@ -15,7 +15,7 @@
 
 body {
     background-color: #0a0420;
-    background-image: url('imgs/fundo.webp');
+    background-image: url('/imgs/fundo.webp');
     background-attachment: fixed;
     color: #fff;
     font-family: 'Special Elite', 'Courier New', monospace;
@@ -48,10 +48,10 @@ a:hover {
     overflow-x: hidden;
     padding: 2px 4px 14px 4px;
     background-color: #2a0f6e;
-    background-image: linear-gradient(rgba(14,6,40,.45),rgba(14,6,40,.45)), url('imgs/tex/couro0.jpg');
+    background-image: linear-gradient(rgba(14,6,40,.45),rgba(14,6,40,.45)), url('/imgs/tex/couro0.jpg');
     background-size: auto, 420px;
     border: 38px solid transparent;
-    border-image: url('imgs/frames/marrom.png') 84 / 38px stretch;
+    border-image: url('/imgs/frames/marrom.png') 84 / 38px stretch;
     box-shadow: inset -12px 0 26px rgba(0, 0, 0, 0.65);
     position: relative;
     z-index: 3;
@@ -313,7 +313,7 @@ body.espaco .content::before {
     padding: 16px 14px 14px 14px;
     color: #1a0b5e;
     border: 34px solid transparent;
-    border-image: url('imgs/frames/ouro.png') 87 / 34px stretch;
+    border-image: url('/imgs/frames/ouro.png') 87 / 34px stretch;
     filter: drop-shadow(6px 6px 0 rgba(0, 0, 0, 0.75));
     font-family: 'Gochi Hand', cursive;
     font-size: 18px;
@@ -332,7 +332,7 @@ body.espaco .content::before {
 }
 
 .widget.w2 {
-    border-image: url('imgs/frames/coral.png') 65 / 34px stretch;
+    border-image: url('/imgs/frames/coral.png') 65 / 34px stretch;
 }
 
 .widget p {

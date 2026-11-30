@@ -29,9 +29,9 @@ html body a:hover {
 background-size: 7px 7px;
     color: #1a0b5e;
     border: 40px solid transparent;
-    border-image: url('imgs/frames/ouro.png') 87 / 40px stretch;
+    border-image: url('/imgs/frames/ouro.png') 87 / 40px stretch;
     filter: drop-shadow(8px 8px 0 rgba(0, 0, 0, 0.75));
-    border-image: url('imgs/frames/coral.png') 65 / 40px stretch;
+    border-image: url('/imgs/frames/coral.png') 65 / 40px stretch;
 }
 
 .moldura::before {
@@ -53,17 +53,17 @@ background-size: 7px 7px;
 }
 
 html body .main-box {
-    border-image: url('imgs/frames/creme.png') 92 / 44px stretch !important;
+    border-image: url('/imgs/frames/creme.png') 92 / 44px stretch !important;
     width: 86%;
     max-width: 920px;
     margin: 26px auto;
     padding: 26px 30px;
     border-radius: 0;
     background-color: #2a0f6e;
-    background-image: url('imgs/tex/pedra43.jpg');
+    background-image: url('/imgs/tex/pedra43.jpg');
     background-size: 380px;
     border: 40px solid transparent;
-    border-image: url('imgs/frames/ouro.png') 87 / 40px stretch;
+    border-image: url('/imgs/frames/ouro.png') 87 / 40px stretch;
     filter: drop-shadow(8px 8px 0 rgba(0, 0, 0, 0.75));
     color: #fff;
     font-family: 'Special Elite', monospace;
@@ -279,7 +279,7 @@ html body .top {
     top: 4px;
     width: 28px;
     height: 28px;
-    background: url('imgs/nightskystar.gif') no-repeat 0 0;
+    background: url('/imgs/nightskystar.gif') no-repeat 0 0;
 }
 
 .mapa li:nth-child(even) {
@@ -293,7 +293,7 @@ html body .paper {
 background-size: 7px 7px;
     color: #1a0b5e;
     border: 40px solid transparent;
-    border-image: url('imgs/frames/ouro.png') 87 / 40px stretch;
+    border-image: url('/imgs/frames/ouro.png') 87 / 40px stretch;
     filter: drop-shadow(8px 8px 0 rgba(0, 0, 0, 0.75));
     font-size: 18px;
 }
@@ -363,33 +363,33 @@ html body .paper pre code {
 
 html body.p-about {
     background-color: #0a0a5c;
-    background-image: url('imgs/nightskystar.gif');
+    background-image: url('/imgs/nightskystar.gif');
     background-size: auto;
 }
 
 html body.p-about .main-box {
     background-color: #b8541a;
-    background-image: url('imgs/tex/orangeflower.jpg');
+    background-image: url('/imgs/tex/orangeflower.jpg');
     background-size: 128px;
 }
 
 html body.p-notes {
-    background-image: linear-gradient(rgba(12,6,30,.45),rgba(12,6,30,.45)), url('imgs/tex/madeira12.png');
+    background-image: linear-gradient(rgba(12,6,30,.45),rgba(12,6,30,.45)), url('/imgs/tex/madeira12.png');
     background-size: auto, 380px;
 }
 
 html body.p-guests {
-    background-image: linear-gradient(rgba(12,6,30,.5),rgba(12,6,30,.5)), url('imgs/tex/pedra100.jpg');
+    background-image: linear-gradient(rgba(12,6,30,.5),rgba(12,6,30,.5)), url('/imgs/tex/pedra100.jpg');
     background-size: auto, 288px;
 }
 
 html body.p-map {
-    background-image: linear-gradient(rgba(12,6,30,.4),rgba(12,6,30,.4)), url('imgs/tex/pedra14.jpg');
+    background-image: linear-gradient(rgba(12,6,30,.4),rgba(12,6,30,.4)), url('/imgs/tex/pedra14.jpg');
     background-size: auto, 190px;
 }
 
 html body.p-read {
-    background-image: linear-gradient(rgba(12,6,30,.3),rgba(12,6,30,.3)), url('imgs/tex/metal125.jpg');
+    background-image: linear-gradient(rgba(12,6,30,.3),rgba(12,6,30,.3)), url('/imgs/tex/metal125.jpg');
     background-size: auto, 600px;
 }
 
@@ -399,7 +399,7 @@ html body.p-read {
 }
 
 html body.p-gallery {
-    background-image: linear-gradient(rgba(70, 25, 80, .62), rgba(70, 25, 80, .62)), url('imgs/tex/pattern8.png');
+    background-image: linear-gradient(rgba(70, 25, 80, .62), rgba(70, 25, 80, .62)), url('/imgs/tex/pattern8.png');
     background-size: auto, 220px;
 }
 

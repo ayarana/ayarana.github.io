@@ -10,7 +10,6 @@ plugins:
 permalink: /log/:year/:month/:day/:title:output_ext
 
 exclude:
-  - supabase.sql
-  - supabase-admin-uid.sql
+  - db
   - README.md
   - LICENSE

@@ -260,52 +260,20 @@ a:hover {
 }
 
 .content {
-    flex: none;
+    flex: 1;
+    min-width: 0;
+    height: 100vh;
     position: relative;
-    width: min(calc(100vw - 520px - 2vw), calc(97vh * 1.1435));
-    aspect-ratio: 980 / 857;
-    align-self: center;
-    margin: 0 auto;
     z-index: 1;
-}
-
-.content::before {
-    content: "";
-    position: absolute;
-    left: 10%;
-    top: 12.6%;
-    width: 81.2%;
-    height: 66.6%;
-    background: #000;
-    z-index: 0;
-}
-
-body.espaco .content::before {
-    display: none;
 }
 
 .content iframe {
-    position: absolute;
-    left: 11.2%;
-    top: 14.3%;
-    width: 78.2%;
-    height: 63.1%;
-    border: none;
     display: block;
-    background: #000;
-    z-index: 1;
-}
-
-.content .moldura-monitor {
-    position: absolute;
-    inset: 0;
     width: 100%;
     height: 100%;
-    z-index: 2;
-    pointer-events: none;
-    filter: drop-shadow(0 12px 10px rgba(0, 0, 0, 0.55));
+    border: none;
+    background: transparent;
 }
-
 
 .widget {
     position: relative;
@@ -342,7 +310,6 @@ body.espaco .content::before {
 .widget:nth-of-type(1) {
     transform: rotate(-1.5deg);
 }
-
 
 .widget:hover {
     transform: rotate(0deg) scale(1.05);
@@ -409,114 +376,6 @@ body.espaco .content::before {
 
 .selo.s4 {
     background: #f3e6c8;
-}
-
-.content .power {
-    position: absolute;
-    left: 71.5%;
-    top: 93%;
-    width: 6%;
-    height: 5%;
-    z-index: 3;
-    padding: 0;
-    border: 0;
-    border-radius: 6px;
-    background: transparent;
-    cursor: pointer;
-}
-
-.content .power:hover {
-    background: rgba(255, 80, 160, 0.28);
-    box-shadow: 0 0 10px rgba(255, 80, 160, 0.8);
-}
-
-.content .religar {
-    display: none;
-}
-
-@keyframes some {
-    0% {
-        transform: rotate(0deg) scale(1);
-        opacity: 1;
-    }
-
-    70% {
-        opacity: 1;
-    }
-
-    100% {
-        transform: rotate(900deg) scale(0.02);
-        opacity: 0;
-    }
-}
-
-@keyframes volta {
-    0% {
-        transform: rotate(-900deg) scale(0.02);
-        opacity: 0;
-    }
-
-    30% {
-        opacity: 1;
-    }
-
-    100% {
-        transform: rotate(0deg) scale(1);
-        opacity: 1;
-    }
-}
-
-body.desligando .content {
-    animation: some 1.6s cubic-bezier(0.55, 0, 0.9, 0.6) forwards;
-    pointer-events: none;
-}
-
-body.ligando .content {
-    animation: volta 1.4s cubic-bezier(0.1, 0.6, 0.3, 1) forwards;
-}
-
-body.espaco .content {
-    flex: 1;
-    min-width: 0;
-    width: auto;
-    height: 100vh;
-    aspect-ratio: auto;
-    margin: 0;
-    align-self: stretch;
-}
-
-body.espaco .content .moldura-monitor,
-body.espaco .content .power {
-    display: none;
-}
-
-body.espaco .content iframe {
-    position: static;
-    width: 100%;
-    height: 100%;
-    background: transparent;
-}
-
-body.espaco .content .religar {
-    display: block;
-    position: absolute;
-    right: 18px;
-    bottom: 10px;
-    z-index: 3;
-    padding: 4px 8px;
-    border: 0;
-    background: rgba(10, 4, 32, 0.55);
-    color: #ff99ff;
-    font-family: 'Times New Roman', Times, serif;
-    font-weight: bold;
-    font-size: 15px;
-    text-decoration: underline;
-    cursor: pointer;
-}
-
-body.espaco .content .religar:hover {
-    color: #fff;
-    text-shadow: 0 0 8px #ff99ff;
 }
 
 .pequena {

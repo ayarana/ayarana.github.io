@@ -38,12 +38,7 @@
     </script>
 </head>
 
-<body>
-    <script>
-        if (/^#\/?(post\/.+|about|notes|gallery|guests|sitemap|tags)$/.test(location.hash)) {
-            document.body.classList.add("espaco");
-        }
-    </script>
+<body class="espaco">
 
     <div class="pequena" id="pequena">
         <div class="pequena-caixa">
@@ -58,7 +53,7 @@
         <nav class="sidebar">
             <div class="topo">
                 <div class="logo">AYARANA</div>
-                <div class="lema">the monitor is watching</div>
+                <div class="lema">the space is watching</div>
             </div>
 
             <div class="colagem">
@@ -67,7 +62,6 @@
             </div>
 
             <ul class="botoes">
-                <li><a class="b1" href="home.html" target="monitor"><img src="imgs/home1.gif" alt="">home</a></li>
                 <li><a class="b2" href="about.html" target="monitor"><img src="imgs/6HKBQEXEMXDXHVRHIQUB7F2K4LXHR4O3.gif" alt="">about</a></li>
                 <li><a class="b3" href="notes.html" target="monitor"><img src="imgs/addbook.gif" alt="">notes</a></li>
                 <li><a class="b4" href="gallery.html" target="monitor"><img src="imgs/icone-gallery.gif" alt="">gallery</a></li>
@@ -91,9 +85,6 @@
 
         <main class="content">
             <iframe name="monitor" frameborder="0"></iframe>
-            <img class="moldura-monitor" src="imgs/monitor-colado.png" alt="">
-            <button class="power" id="power" type="button" title="power" aria-label="power"></button>
-            <button class="religar" id="religar" type="button">[ power on ]</button>
         </main>
 
         <aside class="direita">
@@ -130,21 +121,18 @@
 
     <script>
         (function () {
-            var corpo = document.body;
             var tela = document.querySelector('iframe[name="monitor"]');
             var espera = null;
             var NOMES = { about: "about.html", notes: "notes.html", gallery: "gallery.html", guests: "guestbook.html", sitemap: "sitemap.html", tags: "tags.html" };
             function destinoDoHash() {
                 var h = location.hash.replace(/^#\/?/, "");
-                if (!h) return "home.html";
                 if (h.indexOf("post/") === 0) return "read.html#/" + h.slice(5);
-                return NOMES[h] || "home.html";
+                return NOMES[h] || "notes.html";
             }
             function hashDaPagina() {
                 try {
                     var l = tela.contentWindow.location;
                     var f = l.pathname.split("/").pop();
-                    if (f === "espaco.html") return null;
                     if (f === "read.html") return "post/" + l.hash.replace(/^#\/?/, "");
                     for (var k in NOMES) if (NOMES[k] === f) return k;
                     return "";
@@ -159,25 +147,16 @@
                     history.replaceState(null, "", location.pathname + location.search + (h ? "#" + h : ""));
                 } catch (e) {}
             }
-            if (corpo.classList.contains("espaco")) tela.style.visibility = "hidden";
+            tela.style.visibility = "hidden";
             tela.src = destinoDoHash();
             window.addEventListener("hashchange", function () {
                 if (location.hash.replace(/^#/, "") === hashDaPagina()) return;
-                var destino = destinoDoHash();
-                if (destino === "home.html") {
-                    if (corpo.classList.contains("espaco")) ligar();
-                    else tela.src = destino;
-                    return;
-                }
-                if (!corpo.classList.contains("espaco")) {
-                    tela.style.visibility = "hidden";
-                    corpo.classList.add("espaco");
-                }
-                tela.src = destino;
+                tela.style.visibility = "hidden";
+                tela.src = destinoDoHash();
             });
             function marcar() {
                 try {
-                    tela.contentDocument.documentElement.classList.toggle("espaco", corpo.classList.contains("espaco"));
+                    tela.contentDocument.documentElement.classList.add("espaco");
                 } catch (e) {}
                 tela.style.visibility = "visible";
             }
@@ -185,7 +164,6 @@
                 try {
                     var anterior = tela.contentDocument;
                     tela.contentWindow.addEventListener("pagehide", function () {
-                        if (!corpo.classList.contains("espaco")) return;
                         tela.style.visibility = "hidden";
                         clearInterval(espera);
                         espera = setInterval(function () {
@@ -208,38 +186,6 @@
                 marcar();
                 observar();
                 atualizarLink();
-            });
-            function desligar() {
-                if (corpo.classList.contains("desligando") || corpo.classList.contains("espaco")) return;
-                corpo.classList.add("desligando");
-                setTimeout(function () {
-                    tela.style.visibility = "hidden";
-                    corpo.classList.add("espaco");
-                    corpo.classList.remove("desligando");
-                    tela.src = "espaco.html";
-                }, 1600);
-            }
-            function ligar() {
-                if (!corpo.classList.contains("espaco")) return;
-                corpo.classList.remove("espaco");
-                corpo.classList.add("ligando");
-                tela.src = "home.html";
-                setTimeout(function () {
-                    corpo.classList.remove("ligando");
-                }, 1400);
-            }
-            document.getElementById("power").addEventListener("click", desligar);
-            document.getElementById("religar").addEventListener("click", ligar);
-            window.addEventListener("message", function (e) {
-                if (e.data === "ayarana-desligar") desligar();
-            });
-            document.querySelectorAll('a[href="home.html"]').forEach(function (a) {
-                a.addEventListener("click", function (e) {
-                    if (corpo.classList.contains("espaco")) {
-                        e.preventDefault();
-                        ligar();
-                    }
-                });
             });
         })();
     </script>

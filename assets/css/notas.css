@@ -26,7 +26,6 @@
     border-image: url('/imgs/frames/ouro.png') 87 / 38px stretch;
     background: transparent;
     filter: drop-shadow(8px 8px 0 rgba(0, 0, 0, 0.75));
-    transition: transform 0.2s;
 }
 
 .moldura-nota::before {
@@ -82,8 +81,13 @@
     transform: rotate(0.8deg);
 }
 
-.quadro-nota:hover .moldura-nota {
-    transform: rotate(0) scale(1.04);
+.quadro-nota:nth-child(odd):hover .moldura-nota {
+    transform: rotate(1deg);
+    z-index: 5;
+}
+
+.quadro-nota:nth-child(even):hover .moldura-nota {
+    transform: rotate(-0.8deg);
     z-index: 5;
 }
 
@@ -163,10 +167,10 @@
 
 .selo-idioma {
     position: absolute;
-    right: -44px;
-    bottom: -46px;
+    right: -30px;
+    bottom: -32px;
     z-index: 4;
-    width: 122px;
+    width: 80px;
     height: auto;
     transform: rotate(10deg);
     filter: drop-shadow(3px 3px 2px rgba(0, 0, 0, 0.6));

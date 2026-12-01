@@ -65,7 +65,7 @@ function desenharNotas(container, lista, vazio) {
         const idioma = idiomaDe(p);
         const selo = document.createElement("img");
         selo.className = "selo-idioma";
-        selo.src = "imgs/selo-" + idioma + ".svg";
+        selo.src = "imgs/selo-" + idioma + ".png";
         selo.alt = idioma === "en" ? "English" : "Português";
         selo.title = selo.alt;
 

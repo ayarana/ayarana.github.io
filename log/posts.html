@@ -1,24 +1,11 @@
 ---
-layout: default
-title: Posts
 permalink: /log/posts/
+sitemap: false
 ---
-
-<section class="content">
-  <h1>Posts</h1>
-
-  {% assign meses = "janeiro,fevereiro,março,abril,maio,junho,julho,agosto,setembro,outubro,novembro,dezembro" | split: "," %}
-
-  <ul class="lista-posts">
-  {% for post in site.posts %}
-    {% assign m = post.date | date: "%-m" | minus: 1 %}
-    <li>
-      <time datetime="{{ post.date | date_to_xmlschema }}">
-        {{ post.date | date: "%-d" }} de {{ meses[m] }} de {{ post.date | date: "%Y" }}
-      </time>
-      —
-      <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-    </li>
-  {% endfor %}
-  </ul>
-</section>
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Redirecionando…</title>
+<link rel="canonical" href="{{ '/posts/' | relative_url }}">
+<meta http-equiv="refresh" content="0; url={{ '/posts/' | relative_url }}">
+<script>location.replace("{{ '/posts/' | relative_url }}" + location.hash);</script>
+</head><body><a href="{{ '/posts/' | relative_url }}">Esta página mudou de lugar.</a></body></html>

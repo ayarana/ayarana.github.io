@@ -7,9 +7,17 @@ author: Anayara Yarana
 plugins:
   - jekyll-feed
 
-permalink: /log/:year/:month/:day/:title:output_ext
+permalink: /:year/:month/:day/:title:output_ext
 
 exclude:
   - db
   - README.md
   - LICENSE
+
+# posts em ingles: basta salvar em _posts/en/ (idioma e URL /en/... sao definidos aqui)
+defaults:
+  - scope:
+      path: "_posts/en"
+    values:
+      lang: en
+      permalink: /en/:year/:month/:day/:title:output_ext

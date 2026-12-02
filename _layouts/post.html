@@ -1,25 +1,26 @@
 ---
-layout: default
+layout: pro
 ---
-<article class="content">
-  <h1>{{ page.title }}</h1>
+{% include pro-lang.html %}
+{% assign meses = T.months_long %}
+{% assign m = page.date | date: "%-m" | minus: 1 %}
+<article class="post">
+  <header class="post-head">
+    <h1>{{ page.title }}</h1>
+    <time datetime="{{ page.date | date_to_xmlschema }}">{% if lg == 'pt' %}{{ page.date | date: "%-d" }} de {{ meses[m] }} de {{ page.date | date: "%Y" }}{% else %}{{ meses[m] }} {{ page.date | date: "%-d, %Y" }}{% endif %}</time>
+    <span class="tags">
+      {% for tag in page.tags %}<a href="{{ T.prefix | append: 'posts/' | relative_url }}?tag={{ tag | slugify }}">#{{ tag }}</a>{% endfor %}
+    </span>
+  </header>
 
-  {% assign meses = "janeiro,fevereiro,março,abril,maio,junho,julho,agosto,setembro,outubro,novembro,dezembro" | split: "," %}
-  {% assign m = page.date | date: "%-m" | minus: 1 %}
-  <time datetime="{{ page.date | date_to_xmlschema }}">
-    {{ page.date | date: "%-d" }} de {{ meses[m] }} de {{ page.date | date: "%Y" }}
-  </time>
+  <nav class="toc" id="toc" hidden></nav>
 
-  <div class="tags">
-    {% for tag in page.tags %}
-    <a href="{{ '/log/tags/' | relative_url }}#{{ tag | slugify }}" class="tag">#{{ tag }}</a>
-    {% endfor %}
+  <div class="prose">
+    {{ content }}
   </div>
 
-  {{ content }}
-
   <footer class="reply">
-    <a href="mailto:hello@ayarana.com?subject=Re: {{ page.title | uri_escape }}">Responda a este post por email ↩</a>
+    <a href="#top">{{ T.top_link }}</a>
+    <a href="mailto:hello@ayarana.com?subject={{ T.reply_subject }} {{ page.title | uri_escape }}">{{ T.reply }}</a>
   </footer>
-
 </article>

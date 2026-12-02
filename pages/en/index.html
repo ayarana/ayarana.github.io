@@ -1,0 +1,88 @@
+---
+layout: pro
+lang: en
+ref: home
+title: Yarana's Log
+description: Anayara Yarana's blog about cybersecurity, AppSec and assorted studies.
+permalink: /en/
+---
+
+{% include pro-lang.html %}
+<!-- <p class="eyebrow">jardim digital</p> -->
+
+<section class="intro box">
+  <h1>hey, how are you? :)</h1>
+  <p class="tagline"><em>cybersecurity</em>, <em>patterns</em>, <em>fractals</em>, and <em>retro games</em>.</p>
+  <p>
+    My name is <strong>Anayara Yarana</strong> and I'm a cybersecurity analyst. Today I work with application security and vulnerability management, and I'm deeply invested in building tools to measure risk. I started out in offensive security, doing pentests and consulting.
+  </p>
+  <p>
+    Here I keep what I study about cybersecurity, career, and whatever else makes me curious <em>(which is a lot of things)</em>.
+    <br><a href="{{ T.prefix | append: T.about_path | relative_url }}">More about me</a>.
+  </p>
+</section>
+
+<ul class="stats" aria-label="Blog overview">
+  <li><strong>3+</strong><span>years in cybersecurity<br>(✿◡‿◡)</span></li>
+  <li><strong>AppSec</strong><span>where I work today<br>(❁´◡`❁)</span></li>
+  <li><strong>Purple Team</strong><span>offensive, defensive<br>ᕦ(ò_óˇ)ᕤ</span></li>
+</ul>
+
+<figure class="dither-box">
+  <canvas class="dither" data-src="{{ '/imgs/ahm60031.jpg' | relative_url }}" data-focus-y="0.42" role="img" aria-label="Fractal image in dither"></canvas>
+</figure>
+
+<section>
+  <h2 class="label">{{ T.home_recent }}</h2>
+  {% assign lista = site.posts | where_exp: "x", "x.lang == page.lang" %}
+  {% if lista.size == 0 %}<p class="vazio">{{ T.no_posts }}</p>{% endif %}
+  <ul class="cards">
+    {% for post in lista limit: 5 %}
+      {% include pro-card.html post=post %}
+    {% endfor %}
+  </ul>
+  <p class="more" style="margin-top:16px"><a href="{{ T.prefix | append: 'posts/' | relative_url }}">{{ T.home_archive }} <span>→</span></a></p>
+</section>
+
+<section>
+  <h2 class="label">{{ T.home_projects }}</h2>
+  <p class="sub">{{ T.home_projects_sub }}</p>
+  <div class="projects">
+    <a class="project" href="https://github.com/ayarana/hacklet" target="_blank" rel="noopener">
+      <canvas class="fractal" data-kind="julia" role="img" aria-label="Julia set in dither"></canvas>
+      <h3>hacklet</h3>
+      <p>A personal SIEM project, still under construction.</p>
+      <div class="tags"><span class="wip">in progress</span><span>JavaScript</span><span>SIEM</span></div>
+    </a>
+    <a class="project" href="https://github.com/ayarana/vulnserver" target="_blank" rel="noopener">
+      <canvas class="fractal" data-kind="ship" role="img" aria-label="Burning Ship fractal in dither"></canvas>
+      <h3>vulnserver</h3>
+      <p>A vulnerable Windows server for studying buffer overflow, with a step-by-step guide.</p>
+      <div class="tags"><span>Buffer Overflow</span><span>Windows</span></div>
+    </a>
+    <a class="project" href="https://github.com/ayarana/chipchapa" target="_blank" rel="noopener">
+      <canvas class="fractal" data-kind="mandelbrot" role="img" aria-label="Mandelbrot set in dither"></canvas>
+      <h3>chipchapa</h3>
+      <p>Yet another CHIP-8 interpreter and emulator, written in C++.</p>
+      <div class="tags"><span>C++</span><span>Emulator</span></div>
+    </a>
+    <div class="project duplo">
+      <canvas class="fractal" data-kind="lorenz" role="img" aria-label="Lorenz attractor in dither"></canvas>
+      <h3><a class="alvo" href="https://github.com/ayarana/songs-of-meter" target="_blank" rel="noopener">songs-of-meter</a></h3>
+      <p>A scansion guide with poems by William Blake: feet, meter and rhythm, in pt, en and es.</p>
+      <a class="repo" href="https://ayarana.com/songs-of-meter/" target="_blank" rel="noopener">{{ T.home_site }} ↗</a>
+      <div class="tags"><span>JavaScript</span><span>Poetry</span></div>
+    </div>
+  </div>
+  <p class="more" style="margin-top:16px"><a href="https://github.com/ayarana" target="_blank" rel="noopener">{{ T.home_more_github }} <span>→</span></a></p>
+</section>
+
+<section class="cta box">
+  <h2>{{ T.home_cta }}</h2>
+  <p>Got something to say about a post, a reading tip, or just want to talk about security, retro games or random stuff? Write to me.</p>
+  <div class="btns">
+    <a class="btn solid" href="https://www.linkedin.com/in/yarana/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a class="btn" href="https://github.com/ayarana" target="_blank" rel="noopener">GitHub ↗</a>
+    <a class="btn" href="mailto:hello@ayarana.com">Email</a>
+  </div>
+</section>

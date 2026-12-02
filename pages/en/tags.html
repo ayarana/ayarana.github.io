@@ -1,0 +1,19 @@
+---
+layout: pro
+lang: en
+ref: tags
+title: Tags
+description: All the blog's tags, as planets.
+permalink: /en/tags/
+---
+{% include pro-lang.html %}
+{% assign lista = site.posts | where_exp: "x", "x.lang == page.lang" %}
+{% assign nomes = lista | map: "tags" | join: "|" | split: "|" | uniq | sort %}
+<h1 class="page-title">{{ T.tags_title }}</h1>
+
+{% if lista.size == 0 %}<p class="vazio">{{ T.no_posts }}</p>{% endif %}
+<div class="universo cheio" id="universo" hidden aria-label="{{ T.universe_aria }}"></div>
+
+<p class="tags tag-cloud" id="tags-fallback">
+  {% for nome in nomes %}{% assign n = lista | where_exp: "x", "x.tags contains nome" | size %}<a href="{{ T.prefix | append: 'posts/' | relative_url }}?tag={{ nome | slugify }}" data-n="{{ n }}">#{{ nome }} <small>{{ n }}</small></a>{% endfor %}
+</p>

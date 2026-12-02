@@ -1,0 +1,21 @@
+---
+layout: pro
+lang: pt-BR
+ref: posts
+title: Posts
+description: Todos os posts do blog.
+permalink: /posts/
+---
+{% include pro-lang.html %}
+{% assign lista = site.posts | where_exp: "x", "x.lang == page.lang" %}
+<h1 class="page-title">{{ T.posts_title }}</h1>
+<p class="sub" id="posts-sub" data-total="{{ lista.size }}">~/posts · {{ lista.size }} {% if lista.size == 1 %}{{ T.file_one }}{% else %}{{ T.file_many }}{% endif %}</p>
+{% if lista.size == 0 %}<p class="vazio">{{ T.no_posts }}</p>{% endif %}
+<ul class="tree">
+  {% for post in lista %}
+  <li data-tags="{% for t in post.tags %}{{ t | slugify }} {% endfor %}">
+    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+    <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+  </li>
+  {% endfor %}
+</ul>

@@ -1,0 +1,93 @@
+# Textos da interface (menu, rodape, rotulos) em cada idioma.
+# O conteudo das paginas e dos posts fica nos proprios arquivos; aqui so o "esqueleto" do site.
+# Para mudar uma frase da interface em ingles, edite o bloco "en".
+
+pt:
+  prefix: /
+  feed: /feed.xml
+  about_path: sobre/
+  nav_posts: posts
+  nav_tags: tags
+  nav_about: sobre
+  nav_rss: rss
+  theme: Alternar tema
+  switch_label: Mudar idioma
+  license: textos CC BY 4.0
+  retro: Versão retro
+  min_read: min de leitura
+  months_short: [jan, fev, mar, abr, mai, jun, jul, ago, set, out, nov, dez]
+  months_long: [janeiro, fevereiro, março, abril, maio, junho, julho, agosto, setembro, outubro, novembro, dezembro]
+  toc: Nesta leitura
+  top: voltar ao topo
+  top_link: "↑ voltar ao topo"
+  reply: Responda a este post por email ↩
+  reply_subject: "Re:"
+  posts_title: Posts
+  posts_desc: Todos os posts do blog.
+  file_one: arquivo
+  file_many: arquivos
+  clear_filter: limpar filtro
+  tags_title: Tags
+  tags_desc: Todas as tags do blog, como planetas.
+  universe_aria: Universo de tags
+  universe_help: Universo de tags. Use as setas para girar e + ou - para aproximar.
+  post_one: post
+  post_many: posts
+  zoom_in: Aproximar
+  zoom_out: Afastar
+  recenter: Recentralizar
+  notfound: Página não encontrada :T
+  back_home: voltar para o início
+  home_recent: Escritos recentes
+  home_archive: abrir o arquivo
+  home_projects: Fuçando por aí
+  home_projects_sub: o que fiz para entender como as coisas funcionam por dentro.
+  home_more_github: tem mais no meu github
+  home_cta: Manda um oi
+  home_site: abrir o site
+  no_posts: nenhum post neste idioma ainda
+
+en:
+  prefix: /en/
+  feed: /en/feed.xml
+  about_path: about/
+  nav_posts: posts
+  nav_tags: tags
+  nav_about: about
+  nav_rss: rss
+  theme: Toggle theme
+  switch_label: Change language
+  license: texts CC BY 4.0
+  retro: Retro version
+  min_read: min read
+  months_short: [Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec]
+  months_long: [January, February, March, April, May, June, July, August, September, October, November, December]
+  toc: In this article
+  top: back to top
+  top_link: "↑ back to top"
+  reply: Reply to this post by email ↩
+  reply_subject: "Re:"
+  posts_title: Posts
+  posts_desc: All the posts on the blog.
+  file_one: file
+  file_many: files
+  clear_filter: clear filter
+  tags_title: Tags
+  tags_desc: All the blog's tags, as planets.
+  universe_aria: Tag universe
+  universe_help: Tag universe. Use the arrow keys to rotate and + or - to zoom.
+  post_one: post
+  post_many: posts
+  zoom_in: Zoom in
+  zoom_out: Zoom out
+  recenter: Recenter
+  notfound: Page not found :T
+  back_home: back to home
+  home_recent: Recent writing
+  home_archive: open the archive
+  home_projects: Poking around
+  home_projects_sub: things I built to understand how they work under the hood.
+  home_more_github: more on my github
+  home_cta: Say hi
+  home_site: open the site
+  no_posts: no posts in this language yet

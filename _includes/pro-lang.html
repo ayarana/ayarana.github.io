@@ -1,0 +1,11 @@
+{%- comment -%} define: lg (pt|en), T (textos da interface), alt (pagina/post equivalente no outro idioma) {%- endcomment -%}
+{%- assign lg = page.lang | default: 'pt-BR' | slice: 0, 2 -%}
+{%- assign T = site.data.i18n[lg] -%}
+{%- assign alt = nil -%}
+{%- if page.ref -%}
+  {%- assign cands = site.pages | concat: site.posts | where: 'ref', page.ref -%}
+  {%- for c in cands -%}
+    {%- assign cl = c.lang | default: 'pt-BR' | slice: 0, 2 -%}
+    {%- if cl != lg and c.translated != false and c.published != false -%}{%- assign alt = c -%}{%- assign altlang = cl -%}{%- endif -%}
+  {%- endfor -%}
+{%- endif -%}

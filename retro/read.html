@@ -1,11 +1,14 @@
 ---
-permalink: /read.html
+permalink: /retro/read.html
 ---
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="utf-8">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicons/jupiter.svg">
+    <link rel="alternate icon" href="/assets/favicons/favicon.ico">
+    <link rel="apple-touch-icon" href="/assets/favicons/apple-touch-icon.png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>notes</title>
     <style>
@@ -13,7 +16,7 @@ permalink: /read.html
             margin: 0;
             padding: 0 0 40px 0;
             background-color: #1b1b1b;
-            background-image: url(imgs/1003.GIF);
+            background-image: url(/imgs/1003.GIF);
             color: #dcd5d1;
             font-family: "Courier New", Courier, monospace;
         }
@@ -162,7 +165,7 @@ permalink: /read.html
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Monoton&family=Permanent+Marker&family=Silkscreen&family=Special+Elite&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/pages.css">
+<link rel="stylesheet" href="/assets/css/pages.css">
 </head>
 
 <body class="p-read">
@@ -170,7 +173,7 @@ permalink: /read.html
     <div class="back"><a href="notes.html">&laquo; notes</a></div>
     <article class="paper" id="post"></article>
 
-    <script src="assets/js/posts.js"></script>
+    <script src="/assets/js/posts.js"></script>
     <script>
         if (window.top === window) {
             location.replace("/#post/" + location.hash.replace(/^#\/?/, ""));

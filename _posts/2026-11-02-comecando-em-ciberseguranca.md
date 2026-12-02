@@ -2,6 +2,7 @@
 layout: post
 title: "Começando em Cibersegurança"
 lang: "pt-BR"
+ref: comecando
 date: 2026-11-02
 description: "Conceitos essenciais, a tríade CIA, os times Blue e Red Team, cursos e mais."
 tags: ["Cybersecurity", "Career"]
@@ -17,7 +18,7 @@ Primeiro, vamos começar entendendo que segurança da informação e cibersegura
 
 ### Tríade de Segurança da Informação
 
-Como acontece em qualquer área de TI, segurança da informação é dividida em subáreas, e todas elas existem com o objetivo de assegurar o que chamamos de **tríade CIA** (CID em pt-BR, mas ninguém chama assim) de segurança da informação: confidentiality, integrity e availability (confidencialidade, integridade e disponibilidade).
+Como acontece em qualquer área de TI, segurança da informação é dividida em subáreas, e todas elas existem com o objetivo de assegurar o que chamamos de **tríade CIA**[^cid] de segurança da informação: confidentiality, integrity e availability (confidencialidade, integridade e disponibilidade).
 
 <figure>
     <img src="/assets/images/2026-11-02-comecando-em-ciberseguranca/The_Dark_Triad_(pt).svg.webp" alt="The Dark Triad">
@@ -69,13 +70,11 @@ Sem esses pilares, a tríade de segurança da informação não pode ser efetiva
 
 ### Times de Cibersegurança
 
-Existem diferentes times de cibersegurança dentro de uma empresa ou contratados por meio de consultorias. Cada time tem um foco específico, mas todos trabalham juntos para proteger a informação e os sistemas da organização. Majoritariamente, você vai encontrar bastante menção a dois deles:
+Existem diferentes times de cibersegurança dentro de uma empresa ou contratados por meio de consultorias. Cada time tem um foco específico, mas todos trabalham juntos para proteger a informação e os sistemas da organização. Majoritariamente, você vai encontrar bastante menção a dois deles:[^appsec]
 
 - **Blue Team:** também é conhecido como **"segurança defensiva"**. É o Blue Team que arquiteta, toma decisões, implementa ferramentas de segurança, impõe a conformidade, e, claro, defende quando ataques ocorrem (principalmente, evita que ocorram). Também faz resposta a incidentes e forense. Como não é retratado em filmes como o anti-herói encapuzado, não é uma área pela qual o iniciante sente grande empolgação.
 
-- **Red Team:** também conhecido como **"segurança ofensiva"**, "pentest" ou "hacking ético". É quem, sob contrato, testa a segurança de uma empresa para medir a sua maturidade. Esses testes podem ocorrer com o conhecimento de todo o time de segurança do cliente (white/gray box), ou somente com a anuência do contratante, mas não do time todo (black box). O Red Team é muito importante como um olhar fresco, tendo em vista que quem projeta costuma não pensar em todas as alternativas em que a regra de negócio pode ser quebrada, fora as falhas técnicas que costumam passar despercebidas (mesmo que minimizadas quando existe processo de DevSecOps).
-
-*É importante mencionar que tarefas de um time ou outro, como pentests, podem ser realizadas por times mais abrangentes, como AppSec.*
+- **Red Team:** também conhecido como **"segurança ofensiva"**, "pentest" ou "hacking ético". É quem, sob contrato, testa a segurança de uma empresa para medir a sua maturidade. Esses testes podem ocorrer com o conhecimento de todo o time de segurança do cliente (white/gray box), ou somente com a anuência do contratante, mas não do time todo (black box). O Red Team é muito importante como um olhar fresco, tendo em vista que quem projeta costuma não pensar em todas as alternativas em que a regra de negócio pode ser quebrada, fora as falhas técnicas que costumam passar despercebidas.[^devsecops]
 
 Algum time é mais importante do que o outro? **Absolutamente todos são importantes**, mas atribuições geralmente vinculadas à segurança defensiva são imprescindíveis, pois a segurança de uma empresa não pode depender apenas de testes periódicos. Por outro lado, a segurança ofensiva é **essencial** para identificar vulnerabilidades que podem passar despercebidas, ajudando tanto a segurança defensiva, quanto os desenvolvedores a melhorar a segurança dos sistemas.
 
@@ -103,7 +102,7 @@ Cibersegurança é essencialmente uma **área investigativa**. Você investiga p
 
 Além disso, a habilidade de pesquisar permite que a pessoa tenha mais proatividade, uma das posturas mais admiradas, seja no trabalho ou fora dele.
 
-Por isso, é importante que você aprenda a pesquisar de forma eficiente, como, por exemplo, utilizando **Google Dorks**, que são técnicas de pesquisa avançada no Google (também implementadas em outros mecanismos de busca) para encontrar informações específicas.
+Por isso, é importante que você aprenda a pesquisar de forma eficiente, como, por exemplo, utilizando **Google Dorks**[^dork], que são técnicas de pesquisa avançada no Google (também implementadas em outros mecanismos de busca) para encontrar informações específicas.
 
 - <a href="https://kinsta.com/pt/blog/operadores-de-busca-do-google/" target="_blank">Aprenda mais sobre operadores de busca do Google</a>
 
@@ -141,9 +140,7 @@ Talvez você já saiba, mas redes é um dos pilares de segurança da informaçã
 
 - <a href="https://roadmap.sh/cyber-security" target="_blank">roadmap.sh/cyber-security</a>
 
-Nesse site é possível "checklistar" tudo o que for aprendendo. Ele também te direciona pra alguns links interessantes onde você pode aprender sobre o tópico.
-
-Caso não reconheça algum termo, o que é super normal, use o que aprendeu na parte 2 e pesquise bastante.
+Nesse site é possível "checklistar" tudo o que for aprendendo. Ele também te direciona pra alguns links interessantes onde você pode aprender sobre o tópico.[^termo]
 
 Agora, nada é tão inicialmente completo (se tratando de cursos de cybersecurity) quanto os cursos da Cisco, que são **gratuitos**:
 
@@ -151,11 +148,11 @@ Agora, nada é tão inicialmente completo (se tratando de cursos de cybersecurit
 
 No link acima, é muito recomendado que faça ao menos o Introduction to Cybersecurity e o Cybersecurity Essentials. Ao terminar, saberá o que responder sobre redes em uma entrevista direcionada a estagiários ou até mesmo Júnior I.
 
-Sobre livros, o Mercês já indicou alguns, mas também tem o bom e velho Tanenbaum, que escreveu alguns dos mais essenciais em redes e sistemas operacionais. 
+Sobre livros, o Mercês já indicou alguns, mas também tem o bom e velho Tanenbaum[^tanenbaum], que escreveu alguns dos mais essenciais em redes e sistemas operacionais. 
 
 Também é recomendado que aprenda virtualização e faça uma rede emulada (ou, se tiver dispositivos em casa, faça o seu laboratório caseiro!).
 
-Depois, é interessante que aprenda alguma linguagem de programação e saiba fazer um CRUD, um site simples com algumas áreas e formulários. Pesquise e entenda como injeções (XSS, SQL) ocorrem, e como mitigar.
+Depois, é interessante que aprenda alguma linguagem de programação e saiba fazer um CRUD[^crud], um site simples com algumas áreas e formulários. Pesquise e entenda como injeções (XSS, SQL) ocorrem, e como mitigar.
 
 Os sites abaixo são excelentes para entender sobre vulnerabilidades web e outros tópicos:
 
@@ -174,13 +171,13 @@ E existem também roadmaps diversos, além do já mencionado roadmap.sh:
 
 Ok, viu tudo isso e ainda se pergunta como começar?
 
-Com um conhecimento básico, você pode pesquisar por vagas (como aprendido na parte 2), especialmente de SOC, mas também outras do seu interesse. SOC é a área em sec que **mais tem vagas entry level**, por isso costuma ser o foco de quem está tentando entrar diretamente.
+Com um conhecimento básico, você pode pesquisar por vagas (como aprendido na parte 2), especialmente de SOC[^soc], mas também outras do seu interesse. SOC é a área em sec que **mais tem vagas entry level**, por isso costuma ser o foco de quem está tentando entrar diretamente.
  
 Outra estratégia é entrar em uma empresa que tenha área de sec, mas em outro cargo, como suporte ou infra, e depois tentar migrar para a área desejada. 
 
 Para quem já tem anos de carreira em outra área e não pode diminuir o salário entrando como estagiário ou júnior, a situação é mais delicada. Seria interessante conseguir um QI (Quem Indica). Outra alternativa é tirar certificações requisitadas, mas tenha em mente que elas são caras e **não são garantia** de que você vai conseguir se realocar rapidamente.
 
-**Para todos:** Também procurem sobre currículos ATS, usem muitas palavras-chave no LinkedIn e no currículo.
+**Para todos:** Também procurem sobre currículos ATS[^ats], usem muitas palavras-chave no LinkedIn e no currículo.
 
 **Sobre faculdade:** Em resumo, ajuda a passar do filtro do RH. Pra estagiar, você precisa ser aluno de uma instituição reconhecida pelo MEC, caso contrário, pode se candidatar apenas às vagas normais (júnior e adiante). 
 
@@ -191,3 +188,14 @@ Para quem já tem anos de carreira em outra área e não pode diminuir o salári
 No mais, tentem. Não esperem o sentimento de estar preparado. **Ele nunca vem.** 
 
 Agora é com você. A sua lição de casa é **pesquisar tudo, absolutamente tudo** o que te interessar nesses links. :)
+
+
+[^cid]: Em português seria CID (confidencialidade, integridade e disponibilidade), mas ninguém chama assim.
+[^appsec]: Tarefas de um time ou outro, como pentests, também podem ser feitas por times mais abrangentes, como AppSec.
+[^devsecops]: Essas falhas costumam diminuir quando existe um processo de DevSecOps, que leva a segurança para dentro do ciclo de desenvolvimento.
+[^dork]: Um exemplo: `site:linkedin.com/jobs "segurança da informação"` mostra só vagas desse site que tenham essa expressão.
+[^termo]: Caso não reconheça algum termo, o que é super normal, use o que aprendeu na parte 2 e pesquise bastante.
+[^tanenbaum]: Andrew S. Tanenbaum, autor de *Redes de Computadores* e *Sistemas Operacionais Modernos*.
+[^crud]: Create, Read, Update, Delete: criar, ler, atualizar e apagar registros, as operações básicas de quase todo sistema.
+[^soc]: Security Operations Center, o centro de operações de segurança: o time que monitora alertas e trata incidentes no dia a dia.
+[^ats]: Applicant Tracking System: sistema que as empresas usam para filtrar currículos por palavras-chave antes de uma pessoa ler.

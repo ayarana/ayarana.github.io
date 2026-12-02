@@ -1,194 +1,88 @@
-<!DOCTYPE html>
-<html lang="en">
+---
+layout: pro
+lang: pt-BR
+ref: home
+title: Yarana's Log
+description: Blog de Anayara Yarana sobre cibersegurança, AppSec e estudos diversos.
+permalink: /
+---
 
-<head>
-    <meta charset="UTF-8">
-    <title>//..Ayarana..//</title>
-    <link rel="stylesheet" href="assets/css/retro.css">
-    <link rel="icon" type="image/png" href="imgs/favicon-pc.png">
-    <link rel="shortcut icon" href="imgs/favicon-pc.ico">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Bungee+Shade&family=Gochi+Hand&family=Monoton&family=Permanent+Marker&family=Pirata+One&family=Rye&family=Silkscreen:wght@400;700&family=Special+Elite&display=swap"
-        rel="stylesheet">
-    <script>
-        var space = " ";
-        var speed = "150";
-        var pos = 0;
-        var msg = "ayarana";
-        function Scroll() {
-            document.title = msg.substring(pos, msg.length) + space + msg.substring(0, pos);
-            pos++;
-            if (pos > msg.length) pos = 0;
-            window.setTimeout("Scroll()", speed);
-        }
-        window.onload = function () {
-            Scroll();
-        };
+{% include pro-lang.html %}
+<!-- <p class="eyebrow">jardim digital</p> -->
 
-        function showMusicAlert() {
-            var status = document.getElementById("music-status");
-            status.style.display = "block";
+<section class="intro box">
+  <h1>oi, bom? :)</h1>
+  <p class="tagline"><em>cibersegurança</em>, <em>padrões</em>, <em>fractais</em>, e <em>jogos retrô</em>.</p>
+  <p>
+    Me chamo <strong>Anayara Yarana</strong> e sou analista de cibersegurança. Hoje trabalho com segurança de aplicações, gestão de vulnerabilidades e estou bem investida na criação de ferramentas para medição de risco. Comecei na segurança ofensiva, fazendo pentests e consultoria.
+  </p>
+  <p>
+    Aqui guardo o que estudo sobre cibersegurança, carreira e o que mais me deixar curiosa <em>(que é muita coisa)</em>.
+    <br><a href="{{ T.prefix | append: T.about_path | relative_url }}">Mais sobre mim</a>.
+  </p>
+</section>
 
-            setTimeout(function () {
-                status.style.display = "none";
-            }, 3000);
-        }
-    </script>
-</head>
+<ul class="stats" aria-label="Panorama do blog">
+  <li><strong>3+</strong><span>anos em cibersegurança<br>(✿◡‿◡)</span></li>
+  <li><strong>AppSec</strong><span>onde atuo hoje<br>(❁´◡`❁)</span></li>
+  <li><strong>Purple Team</strong><span>ofensivo, defensivo<br>ᕦ(ò_óˇ)ᕤ</span></li>
+</ul>
 
-<body class="espaco">
+<figure class="dither-box">
+  <canvas class="dither" data-src="{{ '/imgs/ahm60031.jpg' | relative_url }}" data-focus-y="0.42" role="img" aria-label="Imagem fractal em dither azul"></canvas>
+</figure>
 
-    <div class="pequena" id="pequena">
-        <div class="pequena-caixa">
-            <h1>sorry!</h1>
-            <p>this site does not fit on a screen this small.</p>
-            <p>open it on a bigger screen, or visit the simple version instead:</p>
-            <p><a href="/log/">the normal blog &raquo;</a></p>
-        </div>
+<section>
+  <h2 class="label">{{ T.home_recent }}</h2>
+  {% assign lista = site.posts | where_exp: "x", "x.lang == page.lang" %}
+  {% if lista.size == 0 %}<p class="vazio">{{ T.no_posts }}</p>{% endif %}
+  <ul class="cards">
+    {% for post in lista limit: 5 %}
+      {% include pro-card.html post=post %}
+    {% endfor %}
+  </ul>
+  <p class="more" style="margin-top:16px"><a href="{{ T.prefix | append: 'posts/' | relative_url }}">{{ T.home_archive }} <span>→</span></a></p>
+</section>
+
+<section>
+  <h2 class="label">{{ T.home_projects }}</h2>
+  <p class="sub">{{ T.home_projects_sub }}</p>
+  <div class="projects">
+    <a class="project" href="https://github.com/ayarana/hacklet" target="_blank" rel="noopener">
+      <canvas class="fractal" data-kind="julia" role="img" aria-label="conjunto de Julia em dither"></canvas>
+      <h3>hacklet</h3>
+      <p>Projeto pessoal de SIEM, ainda em construção.</p>
+      <div class="tags"><span class="wip">em andamento</span><span>JavaScript</span><span>SIEM</span></div>
+    </a>
+    <a class="project" href="https://github.com/ayarana/vulnserver" target="_blank" rel="noopener">
+      <canvas class="fractal" data-kind="ship" role="img" aria-label="fractal Burning Ship em dither"></canvas>
+      <h3>vulnserver</h3>
+      <p>Servidor Windows vulnerável para estudar buffer overflow, com guia passo a passo.</p>
+      <div class="tags"><span>Buffer Overflow</span><span>Windows</span></div>
+    </a>
+    <a class="project" href="https://github.com/ayarana/chipchapa" target="_blank" rel="noopener">
+      <canvas class="fractal" data-kind="mandelbrot" role="img" aria-label="conjunto de Mandelbrot em dither"></canvas>
+      <h3>chipchapa</h3>
+      <p>Mais um interpretador e emulador de CHIP-8, escrito em C++.</p>
+      <div class="tags"><span>C++</span><span>Emulador</span></div>
+    </a>
+    <div class="project duplo">
+      <canvas class="fractal" data-kind="lorenz" role="img" aria-label="atrator de Lorenz em dither"></canvas>
+      <h3><a class="alvo" href="https://github.com/ayarana/songs-of-meter" target="_blank" rel="noopener">songs-of-meter</a></h3>
+      <p>Guia de escansão com poemas de William Blake: pés, métrica e ritmo, em pt, en e es.</p>
+      <a class="repo" href="https://ayarana.com/songs-of-meter/" target="_blank" rel="noopener">{{ T.home_site }} ↗</a>
+      <div class="tags"><span>JavaScript</span><span>Poesia</span></div>
     </div>
+  </div>
+  <p class="more" style="margin-top:16px"><a href="https://github.com/ayarana" target="_blank" rel="noopener">{{ T.home_more_github }} <span>→</span></a></p>
+</section>
 
-    <div class="container">
-        <nav class="sidebar">
-            <div class="topo">
-                <div class="logo">AYARANA</div>
-                <div class="lema">the space is watching</div>
-            </div>
-
-            <div class="colagem">
-                <img src="imgs/header.gif" class="a1" alt="">
-                <img src="imgs/rainbar.gif" class="a3" alt="">
-            </div>
-
-            <ul class="botoes">
-                <li><a class="b2" href="about.html" target="monitor"><img src="imgs/6HKBQEXEMXDXHVRHIQUB7F2K4LXHR4O3.gif" alt="">about</a></li>
-                <li><a class="b3" href="notes.html" target="monitor"><img src="imgs/addbook.gif" alt="">notes</a></li>
-                <li><a class="b4" href="gallery.html" target="monitor"><img src="imgs/icone-gallery.gif" alt="">gallery</a></li>
-                <li><a class="b5" href="guestbook.html" target="monitor"><img src="imgs/icone-guests.gif" alt="">guests</a></li>
-                <li><a class="b6" href="/log/" target="_top"><img src="imgs/angel2.gif" alt="">normie</a></li>
-            </ul>
-
-            <div class="musica">
-                <a href="javascript:void(0)" onclick="showMusicAlert()" style="text-decoration: none;">
-                    <img src="imgs/radio5.gif" alt="Radio" class="radio-gif">
-                    <p class="music-text">Click to listen to music</p>
-                </a>
-
-                <div id="music-status"
-                    style="display: none; color: #ff0000; font-size: 18px; margin-top: 10px; font-weight: bold;">
-                    Under Construction: Player not working yet!
-                </div>
-                <img src="imgs/music.gif" alt="">
-            </div>
-        </nav>
-
-        <main class="content">
-            <iframe name="monitor" frameborder="0"></iframe>
-        </main>
-
-        <aside class="direita">
-            <div class="perdida">
-                lost?
-                <a href="sitemap.html" target="monitor"><img src="imgs/Sitemap_27025.gif" alt="Sitemap"></a>
-            </div>
-
-            <center>
-                <iframe width="90" height="290" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" style="border:none; overflow: hidden;"
-                    src="https://dogspit.nekoweb.org/sidelink.html" name="sidelink"></iframe>
-            </center>
-
-            <center>
-                <img src="imgs/3EAKEWMFEOSEQ3LHTR3EXRX5WRT6275B.gif" width="110" alt="">
-                <img src="imgs/Jupiter_is_t_07005.gif" width="120" alt="">
-                <img src="imgs/best_planet_08332.gif" width="120" alt="">
-            </center>
-
-            <center>
-                <img src="imgs/beefbrain-hypnospace-outlaw-3978476484.gif" class="adesivo" style="--r: 2deg" width="160" alt="">
-            </center>
-
-            <center>
-                <br>
-                <img src="imgs/beefbrain.png" class="adesivo" style="--r: -3deg" width="160" alt="">
-            </center>
-
-            <div class="selos">
-                <span class="selo s1">best viewed with: your eyes</span>
-            </div>
-        </aside>
-    </div>
-
-    <script>
-        (function () {
-            var tela = document.querySelector('iframe[name="monitor"]');
-            var espera = null;
-            var NOMES = { about: "about.html", notes: "notes.html", gallery: "gallery.html", guests: "guestbook.html", sitemap: "sitemap.html", tags: "tags.html" };
-            function destinoDoHash() {
-                var h = location.hash.replace(/^#\/?/, "");
-                if (h.indexOf("post/") === 0) return "read.html#/" + h.slice(5);
-                return NOMES[h] || "notes.html";
-            }
-            function hashDaPagina() {
-                try {
-                    var l = tela.contentWindow.location;
-                    var f = l.pathname.split("/").pop();
-                    if (f === "read.html") return "post/" + l.hash.replace(/^#\/?/, "");
-                    for (var k in NOMES) if (NOMES[k] === f) return k;
-                    return "";
-                } catch (e) {
-                    return null;
-                }
-            }
-            function atualizarLink() {
-                var h = hashDaPagina();
-                if (h === null) return;
-                try {
-                    history.replaceState(null, "", location.pathname + location.search + (h ? "#" + h : ""));
-                } catch (e) {}
-            }
-            tela.style.visibility = "hidden";
-            tela.src = destinoDoHash();
-            window.addEventListener("hashchange", function () {
-                if (location.hash.replace(/^#/, "") === hashDaPagina()) return;
-                tela.style.visibility = "hidden";
-                tela.src = destinoDoHash();
-            });
-            function marcar() {
-                try {
-                    tela.contentDocument.documentElement.classList.add("espaco");
-                } catch (e) {}
-                tela.style.visibility = "visible";
-            }
-            function observar() {
-                try {
-                    var anterior = tela.contentDocument;
-                    tela.contentWindow.addEventListener("pagehide", function () {
-                        tela.style.visibility = "hidden";
-                        clearInterval(espera);
-                        espera = setInterval(function () {
-                            try {
-                                var d = tela.contentDocument;
-                                if (d !== anterior && d && d.documentElement && d.body) {
-                                    clearInterval(espera);
-                                    marcar();
-                                }
-                            } catch (e) {
-                                clearInterval(espera);
-                                tela.style.visibility = "visible";
-                            }
-                        }, 20);
-                    });
-                } catch (e) {}
-            }
-            tela.addEventListener("load", function () {
-                clearInterval(espera);
-                marcar();
-                observar();
-                atualizarLink();
-            });
-        })();
-    </script>
-</body>
-
-</html>
+<section class="cta box">
+  <h2>{{ T.home_cta }}</h2>
+  <p>Tem algo para comentar sobre algum post, uma dica de leitura ou quer só falar de segurança, jogos retrô ou aleatoriedades? Me escreve.</p>
+  <div class="btns">
+    <a class="btn solid" href="https://www.linkedin.com/in/yarana/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a class="btn" href="https://github.com/ayarana" target="_blank" rel="noopener">GitHub ↗</a>
+    <a class="btn" href="mailto:hello@ayarana.com">E-mail</a>
+  </div>
+</section>

@@ -1,0 +1,28 @@
+{%- assign p = include.post -%}
+{%- assign cover = p.image -%}
+{%- if cover == nil or cover == '' -%}
+  {%- assign parts = p.content | split: '<img ' -%}
+  {%- if parts.size > 1 -%}
+    {%- assign cover = parts[1] | split: 'src="' | slice: 1 | first | split: '"' | first -%}
+  {%- endif -%}
+{%- endif -%}
+{%- assign lgc = p.lang | default: 'pt-BR' | slice: 0, 2 -%}
+{%- assign TT = site.data.i18n[lgc] -%}
+{%- assign meses = TT.months_short -%}
+{%- assign m = p.date | date: "%-m" | minus: 1 -%}
+{%- assign minutos = p.content | strip_html | number_of_words | divided_by: 200 | plus: 1 -%}
+<li>
+  <a class="card" href="{{ p.url | relative_url }}">
+    <div class="cover{% unless cover %} empty{% endunless %}">
+      {% if cover %}<img src="{{ cover | relative_url }}" alt="" loading="lazy">{% else %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M4 9h16M3.5 14h17"/></svg>{% endif %}
+    </div>
+    <div class="info">
+      <h3>{{ p.title }}</h3>
+      <p>{{ p.description | strip_html | truncate: 130 }}</p>
+      <div class="meta">
+        <span>{{ p.date | date: "%-d" }} {{ meses[m] }} {{ p.date | date: "%Y" }}</span><i></i><span>{{ minutos }} {{ TT.min_read }}</span>
+      </div>
+      <div class="tags">{% for tag in p.tags limit: 3 %}<span>{{ tag }}</span>{% endfor %}</div>
+    </div>
+  </a>
+</li>

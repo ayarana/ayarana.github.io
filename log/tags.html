@@ -1,25 +1,11 @@
 ---
-layout: default
-title: Tags
 permalink: /log/tags/
+sitemap: false
 ---
-
-<section class="content">
-  <h1>tags</h1>
-
-  <div class="tags">
-    {% assign ordenadas = site.tags | sort %}
-
-  </div>
-
-  {% for tag in ordenadas %}
-  <section id="{{ tag[0] | slugify }}">
-    <h2>#{{ tag[0] }}</h2>
-    <ul>
-      {% for post in tag[1] %}
-      <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
-      {% endfor %}
-    </ul>
-  </section>
-  {% endfor %}
-</section>
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Redirecionando…</title>
+<link rel="canonical" href="{{ '/tags/' | relative_url }}">
+<meta http-equiv="refresh" content="0; url={{ '/tags/' | relative_url }}">
+<script>location.replace("{{ '/tags/' | relative_url }}" + location.hash);</script>
+</head><body><a href="{{ '/tags/' | relative_url }}">Esta página mudou de lugar.</a></body></html>

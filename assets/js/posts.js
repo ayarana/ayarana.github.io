@@ -1,7 +1,8 @@
 ---
 ---
 const POSTS = [
-{% for post in site.posts %}
+{% assign posts_pt = site.posts | where_exp: "x", "x.lang != 'en'" %}
+{% for post in posts_pt %}
 {% assign cover = post.image %}
 {% if cover == nil or cover == '' %}
 {% assign parts = post.content | split: '<img ' %}

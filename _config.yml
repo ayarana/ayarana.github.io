@@ -7,7 +7,6 @@ author: Anayara Yarana
 permalink: /:year/:month/:day/:title:output_ext
 
 exclude:
-  - db
   - README.md
   - LICENSE
 

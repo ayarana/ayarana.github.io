@@ -14,7 +14,6 @@ pt:
   theme: Alternar tema
   switch_label: Mudar idioma
   license: textos CC BY 4.0
-  retro: Versão retro
   min_read: min de leitura
   months_short: [jan, fev, mar, abr, mai, jun, jul, ago, set, out, nov, dez]
   months_long: [janeiro, fevereiro, março, abril, maio, junho, julho, agosto, setembro, outubro, novembro, dezembro]
@@ -58,7 +57,6 @@ en:
   theme: Toggle theme
   switch_label: Change language
   license: texts CC BY 4.0
-  retro: Retro version
   min_read: min read
   months_short: [Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec]
   months_long: [January, February, March, April, May, June, July, August, September, October, November, December]

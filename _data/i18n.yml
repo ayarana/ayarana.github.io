@@ -6,6 +6,7 @@ pt:
   prefix: /
   feed: /feed.xml
   about_path: sobre/
+  nav_home: home
   nav_posts: posts
   nav_tags: tags
   nav_about: sobre
@@ -23,12 +24,10 @@ pt:
   reply: Responda a este post por email ↩
   reply_subject: "Re:"
   posts_title: Posts
-  posts_desc: Todos os posts do blog.
   file_one: arquivo
   file_many: arquivos
   clear_filter: limpar filtro
   tags_title: Tags
-  tags_desc: Todas as tags do blog, como planetas.
   universe_aria: Universo de tags
   universe_help: Universo de tags. Use as setas para girar e + ou - para aproximar.
   post_one: post
@@ -51,6 +50,7 @@ en:
   prefix: /en/
   feed: /en/feed.xml
   about_path: about/
+  nav_home: home
   nav_posts: posts
   nav_tags: tags
   nav_about: about
@@ -68,12 +68,10 @@ en:
   reply: Reply to this post by email ↩
   reply_subject: "Re:"
   posts_title: Posts
-  posts_desc: All the posts on the blog.
   file_one: file
   file_many: files
   clear_filter: clear filter
   tags_title: Tags
-  tags_desc: All the blog's tags, as planets.
   universe_aria: Tag universe
   universe_help: Tag universe. Use the arrow keys to rotate and + or - to zoom.
   post_one: post

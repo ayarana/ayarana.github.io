@@ -4,9 +4,6 @@ lang: pt-BR
 url: "https://ayarana.github.io"
 author: Anayara Yarana
 
-plugins:
-  - jekyll-feed
-
 permalink: /:year/:month/:day/:title:output_ext
 
 exclude:

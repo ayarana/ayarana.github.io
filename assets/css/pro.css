@@ -112,7 +112,6 @@ h2.label { font-size: 26px; line-height: 1.2; font-weight: 500; letter-spacing: 
 .project h3 { font-size: 22px; font-weight: 500; line-height: 1.2; }
 .project p { color: var(--muted); font-size: 16px; line-height: 1.5; }
 .project .tags { margin-top: auto; padding-top: 6px; }
-.ph-tag { position: absolute; top: 12px; right: 12px; font-family: var(--mono); font-style: normal; font-size: 10px; color: var(--accent); border: 1px solid var(--accent); border-radius: 4px; padding: 0 6px; opacity: .85; }
 
 /* convite (anakan) */
 .cta { padding: 28px; text-align: center; }
@@ -228,7 +227,6 @@ main > *:nth-child(3) { animation-delay: .12s; }
 .u-ctrl { position: absolute; top: 10px; right: 10px; display: flex; gap: 6px; z-index: 200; }
 .u-ctrl button { width: 30px; height: 30px; border: 1px solid var(--line); border-radius: var(--r); background: color-mix(in srgb, var(--bg) 80%, transparent); color: var(--fg); font-family: var(--mono); font-size: 15px; line-height: 1; cursor: pointer; transition: border-color .2s, color .2s; }
 .u-ctrl button:hover { border-color: var(--accent); color: var(--accent); }
-.u-dica { position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; color: var(--muted); pointer-events: none; transition: opacity .6s; z-index: 200; }
 .universo.usado .u-dica { opacity: 0; }
 
 .tags[hidden], .universo[hidden] { display: none; }
@@ -326,3 +324,44 @@ pre, code, kbd, samp, .highlight, .mermaid { text-transform: none; }
 .sel-dither-on ::selection { background: transparent; color: inherit; }
 #sel-dither { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; z-index: 40; }
 #sel-dither i { position: absolute; background-size: 8px 8px; image-rendering: pixelated; image-rendering: crisp-edges; }
+
+/* fundo de ondas em dither (so nas paginas com data-fundo no body: home e sobre) */
+#bg-dither { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; image-rendering: pixelated; image-rendering: crisp-edges; }
+main, .foot { position: relative; z-index: 1; }
+
+/* links: uma faixa com o mesmo padrao da selecao de texto (xadrez de quadradinhos de 2px, pontos fortes e fundo suave),
+   so que como uma linha grossa (8px) que fica meio atras da parte de baixo da palavra */
+.prose a:not(.footnote):not(.reversefootnote), .intro p a, .sidenote a {
+  text-decoration: none;
+  background-image:
+    conic-gradient(
+    color-mix(in srgb, var(--accent) 59%, transparent) 0 25%,
+    color-mix(in srgb, var(--accent) 13%, transparent) 0 50%,
+    color-mix(in srgb, var(--accent) 59%, transparent) 0 75%,
+    color-mix(in srgb, var(--accent) 13%, transparent) 0),
+    conic-gradient(
+    color-mix(in srgb, var(--accent) 59%, transparent) 0 25%,
+    color-mix(in srgb, var(--accent) 13%, transparent) 0 50%,
+    color-mix(in srgb, var(--accent) 59%, transparent) 0 75%,
+    color-mix(in srgb, var(--accent) 13%, transparent) 0);
+  background-repeat: repeat-x;
+  background-position: left bottom, left calc(100% - 4px);
+  background-size: 4px 4px;
+  image-rendering: pixelated;
+}
+.prose a:not(.footnote):not(.reversefootnote):hover, .intro p a:hover, .sidenote a:hover {
+  background-image:
+    conic-gradient(
+    color-mix(in srgb, var(--accent) 75%, transparent) 0 25%,
+    color-mix(in srgb, var(--accent) 30%, transparent) 0 50%,
+    color-mix(in srgb, var(--accent) 75%, transparent) 0 75%,
+    color-mix(in srgb, var(--accent) 30%, transparent) 0),
+    conic-gradient(
+    color-mix(in srgb, var(--accent) 75%, transparent) 0 25%,
+    color-mix(in srgb, var(--accent) 30%, transparent) 0 50%,
+    color-mix(in srgb, var(--accent) 75%, transparent) 0 75%,
+    color-mix(in srgb, var(--accent) 30%, transparent) 0);
+}
+
+/* fonte da citacao da home */
+.intro .fonte { font-family: var(--mono); font-size: 12px; font-style: normal; white-space: nowrap; margin-left: .4em; }

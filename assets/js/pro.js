@@ -705,3 +705,103 @@ var L = (function () { try { return JSON.parse(document.getElementById('i18n').t
   window.addEventListener('scroll', agenda, { passive: true });   /* acompanha trechos em elementos fixos (menu, indice lateral) */
   new MutationObserver(function () { montaPadrao(); agenda(); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 })();
+
+(function () {
+  /* fundo em dither: um mar de ondas em perspectiva, feito de pontos (leve, em 3D).
+     So aparece nas paginas marcadas com data-fundo no <body> (home e sobre). O nivel da agua sobe como uma
+     mare conforme a pagina e rolada para baixo, e o fundo fica quase invisivel atras da coluna de texto. */
+  if (!document.body.hasAttribute('data-fundo')) return;
+
+  var PIXEL = 3;                 /* tamanho do pontinho (igual ao universo de tags) */
+  var ALFA = 120;                /* forca dos pontos (0-255): menor = mais discreto */
+  var Z0 = 1.1, Z1 = 15, A = 0.3;
+  var MARE_INI = 0.66, MARE_FIM = 0.1;   /* altura do horizonte (0 = topo da tela): comeca baixo e sobe ate quase o topo */
+  var COLUNA = 720;                      /* largura da coluna de texto, em pixels da tela */
+  var NO_TEXTO = 0.03;                   /* intensidade atras do texto (1 = igual as laterais) */
+
+  var root = document.documentElement;
+  var reduz = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var BAYER = (function () {
+    var m = [0];
+    for (var n = 1; n < 8; n *= 2) {
+      var size = n * 2, out = new Array(size * size);
+      for (var y = 0; y < size; y++) for (var x = 0; x < size; x++) {
+        var v = m[(y % n) * n + (x % n)] * 4;
+        var qd = (y < n ? 0 : 2) + (x < n ? 0 : 1);
+        out[y * size + x] = v + [0, 2, 3, 1][qd];
+      }
+      m = out;
+    }
+    return m.map(function (v) { return (v + 0.5) / 64; });
+  })();
+
+  var cv = document.createElement('canvas');
+  cv.id = 'bg-dither'; cv.setAttribute('aria-hidden', 'true');
+  document.body.insertBefore(cv, document.body.firstChild);
+  var ctx = cv.getContext('2d'), w = 0, h = 0, im = null, col = [154, 91, 18];
+  var alvo = window.pageYOffset, atual = alvo, ultimo = 0, visivel = true;
+
+  function cor() {
+    var c = getComputedStyle(root).getPropertyValue('--dither').trim() || '#9a5b12';
+    var m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i.exec(c) || [0, '9a', '5b', '12'];
+    col = [parseInt(m[1], 16), parseInt(m[2], 16), parseInt(m[3], 16)];
+  }
+  function tamanho() {
+    w = Math.ceil(window.innerWidth / PIXEL); h = Math.ceil(window.innerHeight / PIXEL);
+    cv.width = w; cv.height = h; im = ctx.createImageData(w, h);
+  }
+
+  /* camera: olho a altura 1, olhando para frente. Tela = horizonte + (altura do olho - y) * f / z */
+  function altura(wx, z, fase) {
+    return A * (0.6 * Math.sin(wx * 1.25 + z * 0.9 - fase) + 0.4 * Math.sin(wx * 0.65 - z * 0.45 + fase * 0.6));
+  }
+  function ponto(x, y) {
+    if (x < 0 || y < 0 || x >= w || y >= h) return;
+    var k = (y * w + x) * 4, d = im.data;
+    d[k] = col[0]; d[k + 1] = col[1]; d[k + 2] = col[2]; d[k + 3] = ALFA;
+  }
+
+  function desenha(ts) {
+    im.data.fill(0);
+    var s = reduz ? 0 : atual;
+    var fase = s * 0.008 + (reduz ? 0 : ts * 0.00045);          /* a crista viaja para longe = sobe na tela */
+    var f = h * 0.95, cx = w / 2;
+    /* mare: o nivel da agua sobe pela tela conforme a pagina e rolada (topo = agua baixa, fim = agua alta) */
+    var maxS = Math.max(1, root.scrollHeight - window.innerHeight);
+    var prog = Math.min(1, Math.max(0, s / maxS));
+    var horizonte = h * (MARE_INI - (MARE_INI - MARE_FIM) * prog);
+    /* coluna central de texto: o fundo fica quase invisivel ali e mais presente nas laterais */
+    var meia = COLUNA / 2 / PIXEL, a0 = meia - 8 / PIXEL * 2.5, a1 = meia + 14;
+    var R = 30;
+    for (var i = 0; i < R; i++) {
+      var t = i / (R - 1), z = Z0 * Math.pow(Z1 / Z0, t);
+      var fade = Math.pow(1 - t, 1.15);                          /* longe = mais fraco (dither some aos poucos) */
+      for (var px = 0; px < w; px++) {
+        var wx = (px - cx) * z / f, hy = altura(wx, z, fase);
+        var py = Math.round(horizonte + (1 - hy) / z * f);
+        var luz = 0.5 + 0.25 * (hy / A) + 0.25;
+        var u = Math.min(1, Math.max(0, (Math.abs(px - cx) - a0) / (a1 - a0)));
+        u = u * u * (3 - 2 * u);
+        var v = fade * luz * 1.15 * (NO_TEXTO + (1 - NO_TEXTO) * u);
+        if (v > BAYER[(py & 7) * 8 + (px & 7)]) ponto(px, py);
+      }
+    }
+    ctx.putImageData(im, 0, 0);
+  }
+
+  function quadro(ts) {
+    if (visivel && ts - ultimo > (reduz ? 1e9 : 33)) {          /* ~30 quadros por segundo: leve */
+      ultimo = ts;
+      atual += (alvo - atual) * 0.12;                           /* suaviza a rolagem */
+      desenha(ts);
+    }
+    requestAnimationFrame(quadro);
+  }
+
+  cor(); tamanho(); desenha(0);
+  window.addEventListener('scroll', function () { alvo = window.pageYOffset; }, { passive: true });
+  window.addEventListener('resize', function () { tamanho(); desenha(performance.now()); });
+  document.addEventListener('visibilitychange', function () { visivel = !document.hidden; });
+  new MutationObserver(function () { cor(); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  requestAnimationFrame(quadro);
+})();

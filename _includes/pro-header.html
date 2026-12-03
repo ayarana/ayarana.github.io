@@ -10,6 +10,7 @@
       ayarana
     </a>
     <nav>
+      <a href="{{ T.prefix | relative_url }}">{{ T.nav_home }}</a>
       <a href="{{ T.prefix | append: 'posts/' | relative_url }}">{{ T.nav_posts }}</a>
       <a href="{{ T.prefix | append: 'tags/' | relative_url }}">{{ T.nav_tags }}</a>
       <a href="{{ T.prefix | append: T.about_path | relative_url }}">{{ T.nav_about }}</a>

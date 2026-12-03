@@ -14,7 +14,7 @@
 <li>
   <a class="card" href="{{ p.url | relative_url }}">
     <div class="cover{% unless cover %} empty{% endunless %}">
-      {% if cover %}<img src="{{ cover | relative_url }}" alt="" loading="lazy">{% else %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M4 9h16M3.5 14h17"/></svg>{% endif %}
+      {% if cover %}<canvas class="dither capa" data-src="{{ cover | relative_url }}" data-focus-y="0.4" data-mix="0.5" data-px="2" aria-hidden="true"></canvas><noscript><img src="{{ cover | relative_url }}" alt="" loading="lazy"></noscript>{% else %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M4 9h16M3.5 14h17"/></svg>{% endif %}
     </div>
     <div class="info">
       <h3>{{ p.title }}</h3>

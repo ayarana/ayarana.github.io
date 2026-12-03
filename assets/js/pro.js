@@ -123,7 +123,8 @@ var L = (function () { try { return JSON.parse(document.getElementById('i18n').t
   function desenha(cv, img) {
     var cssW = cv.clientWidth, cssH = cv.clientHeight;
     if (!cssW || !cssH) return;
-    var w = Math.max(40, Math.round(cssW / PIXEL)), h = Math.max(20, Math.round(cssH / PIXEL));
+    var PX = parseFloat(cv.dataset.px || PIXEL), mixv = cv.dataset.mix ? parseFloat(cv.dataset.mix) : 0;
+    var w = Math.max(40, Math.round(cssW / PX)), h = Math.max(20, Math.round(cssH / PX));
     cv.width = w; cv.height = h;
     var ctx = cv.getContext('2d', { willReadFrequently: true });
     /* recorte "cover" com foco vertical ajustavel */
@@ -136,13 +137,26 @@ var L = (function () { try { return JSON.parse(document.getElementById('i18n').t
     var col = getComputedStyle(document.documentElement).getPropertyValue('--dither').trim() || '#9a5b12';
     var m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(col) || [0, '9a', '5b', '12'];
     var R = parseInt(m[1], 16), G = parseInt(m[2], 16), B = parseInt(m[3], 16);
+    /* extremos do duotone (mesmos dos filtros SVG das capas): sombra e luz, conforme o tema */
+    var escuro = document.documentElement.getAttribute('data-theme') === 'dark';
+    var SOM = escuro ? [23, 18, 13] : [51, 31, 13], LUZ = escuro ? [227, 184, 120] : [242, 219, 189];
     for (var y = 0; y < h; y++) {
       for (var x = 0; x < w; x++) {
         var i = (y * w + x) * 4;
-        var lum = (0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2]) / 255;
-        lum = Math.min(1, Math.pow(lum, 0.85) * 1.25);
+        var lum0 = (0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2]) / 255;
+        var lum = Math.min(1, Math.pow(lum0, 0.85) * 1.25);
         var t = (BAYER[(y & 7) * 8 + (x & 7)] + 0.5) / 64;
-        if (lum > t) { px[i] = R; px[i + 1] = G; px[i + 2] = B; px[i + 3] = 255; }
+        if (mixv) {
+          /* meio dither: mistura a foto em duotone com a versao em pontos (so duas cores) */
+          var c = Math.min(1, Math.max(0, (lum0 - 0.5) * 1.5 + 0.5));
+          var bit = lum > t ? 1 : 0;
+          for (var k = 0; k < 3; k++) {
+            var foto = SOM[k] + (LUZ[k] - SOM[k]) * c;
+            var pto = bit ? LUZ[k] : SOM[k];
+            px[i + k] = foto * (1 - mixv) + pto * mixv;
+          }
+          px[i + 3] = 255;
+        } else if (lum > t) { px[i] = R; px[i + 1] = G; px[i + 2] = B; px[i + 3] = 255; }
         else { px[i + 3] = 0; }
       }
     }

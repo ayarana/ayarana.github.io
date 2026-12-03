@@ -87,8 +87,7 @@ h2.label { font-size: 26px; line-height: 1.2; font-weight: 500; letter-spacing: 
 .card { display: flex; gap: 16px; padding: 14px; border: 1px solid var(--line); border-radius: var(--r); text-decoration: none; transition: background .3s; }
 .card:hover { background: color-mix(in srgb, var(--bg-2) 70%, transparent); color: inherit; }
 .card .cover { flex: 0 0 190px; max-width: 190px; align-self: flex-start; }
-.card .cover img { width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; display: block; border-radius: 4px; filter: grayscale(1); transition: filter .4s; }
-.card:hover .cover img { filter: grayscale(0); }
+.card .cover img { width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; display: block; border-radius: 4px; }
 .card .cover.empty { aspect-ratio: 1200 / 630; display: grid; place-items: center; border: 1px dashed var(--line); border-radius: 4px; color: var(--muted); }
 .card .cover.empty svg { width: 26px; height: 26px; }
 .card .info { flex: 1; min-width: 0; }
@@ -365,3 +364,26 @@ main, .foot { position: relative; z-index: 1; }
 
 /* fonte da citacao da home */
 .intro .fonte { font-family: var(--mono); font-size: 12px; font-style: normal; white-space: nowrap; margin-left: .4em; }
+
+/* capas dos cartoes: "meio dither" (foto em duotone misturada com pontos), desenhada em canvas pelo pro.js */
+.card .cover canvas.capa { background: none; width: 100%; aspect-ratio: 1200 / 630; height: auto; border: 0; border-radius: 4px; }
+
+/* lista de posts: arvore (├─) com entradas ricas: capa em meio dither, titulo, data e tempo de leitura, resumo e tags */
+.tree li { display: block; padding: 14px 0 14px 30px; }
+.tree li::before { top: 18px; }
+.tree li:not(.last):not(:last-child)::after { content: ""; position: absolute; left: 6px; top: 40px; bottom: -8px; border-left: 1px dashed var(--line); }
+.tree a.entrada { display: flex; gap: 20px; align-items: flex-start; font-family: var(--serif); font-size: inherit; text-decoration: none; color: inherit; }
+.tree a.entrada:hover { text-decoration: none; }
+.entrada .cover { flex: 0 0 230px; max-width: 230px; }
+.entrada .cover img, .entrada .cover canvas { width: 100%; aspect-ratio: 1200 / 630; display: block; border-radius: 4px; }
+.entrada .cover.empty { aspect-ratio: 1200 / 630; display: grid; place-items: center; border: 1px dashed var(--line); border-radius: 4px; color: var(--muted); }
+.entrada .cover.empty svg { width: 26px; height: 26px; }
+.entrada .info { flex: 1; min-width: 0; }
+.entrada h3 { font-size: 25px; font-weight: 500; line-height: 1.2; letter-spacing: -.01em; margin-bottom: 6px; transition: color .25s; }
+.entrada:hover h3 { color: var(--accent); }
+.entrada:hover .cover canvas, .entrada:hover .cover img { outline: 1px solid var(--accent); outline-offset: 2px; }
+.entrada p { color: var(--muted); font-size: 16px; line-height: 1.5; margin: 0 0 8px; }
+@media (max-width: 639px) {
+  .tree a.entrada { flex-direction: column; gap: 12px; }
+  .entrada .cover { flex: none; max-width: none; width: 100%; }
+}

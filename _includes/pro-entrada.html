@@ -1,0 +1,25 @@
+{%- assign p = include.post -%}
+{%- assign cover = p.image -%}
+{%- if cover == nil or cover == '' -%}
+  {%- assign parts = p.content | split: '<img ' -%}
+  {%- if parts.size > 1 -%}
+    {%- assign cover = parts[1] | split: 'src="' | slice: 1 | first | split: '"' | first -%}
+  {%- endif -%}
+{%- endif -%}
+{%- assign lgc = p.lang | default: 'pt-BR' | slice: 0, 2 -%}
+{%- assign TT = site.data.i18n[lgc] -%}
+{%- assign m = p.date | date: "%-m" | minus: 1 -%}
+{%- assign minutos = p.content | strip_html | number_of_words | divided_by: 200 | plus: 1 -%}
+<a class="entrada" href="{{ p.url | relative_url }}">
+  <div class="cover{% unless cover %} empty{% endunless %}">
+    {% if cover %}<canvas class="dither capa" data-src="{{ cover | relative_url }}" data-focus-y="0.4" data-mix="0.5" data-px="2" aria-hidden="true"></canvas><noscript><img src="{{ cover | relative_url }}" alt="" loading="lazy"></noscript>{% else %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M4 9h16M3.5 14h17"/></svg>{% endif %}
+  </div>
+  <div class="info">
+    <h3>{{ p.title }}</h3>
+    <div class="meta">
+      <time datetime="{{ p.date | date_to_xmlschema }}">{% if lgc == 'pt' %}{{ p.date | date: "%-d" }} de {{ TT.months_long[m] }} de {{ p.date | date: "%Y" }}{% else %}{{ TT.months_long[m] }} {{ p.date | date: "%-d, %Y" }}{% endif %}</time><i></i><span>{{ minutos }} {{ TT.min_read }}</span>
+    </div>
+    <p>{{ p.description | strip_html | truncate: 210 }}</p>
+    <div class="tags">{% for tag in p.tags limit: 4 %}<span>{{ tag }}</span>{% endfor %}</div>
+  </div>
+</a>

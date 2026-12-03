@@ -14,8 +14,7 @@ permalink: /en/posts/
 <ul class="tree">
   {% for post in lista %}
   <li data-tags="{% for t in post.tags %}{{ t | slugify }} {% endfor %}">
-    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
-    <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+    {% include pro-entrada.html post=post %}
   </li>
   {% endfor %}
 </ul>

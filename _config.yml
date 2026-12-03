@@ -1,4 +1,4 @@
-title: Yarana's Log
+title: Ayarana
 description: Personal blog
 lang: pt-BR
 url: "https://ayarana.github.io"
@@ -10,7 +10,6 @@ exclude:
   - README.md
   - LICENSE
 
-# posts em ingles: basta salvar em _posts/en/ (idioma e URL /en/... sao definidos aqui)
 defaults:
   - scope:
       path: "_posts/en"

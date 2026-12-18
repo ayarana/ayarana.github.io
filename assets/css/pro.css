@@ -245,10 +245,10 @@ body.tem-universo .foot { margin-top: auto; }
 /* fractais em dither nos projetos */
 .fractal { display: block; width: 100%; aspect-ratio: 16 / 8; border: 1px solid var(--line); border-radius: 4px; background: var(--bg-2); image-rendering: pixelated; image-rendering: crisp-edges; margin-bottom: 8px; }
 
-/* estetica: tudo em minusculo, inclusive o texto dos posts (so por CSS; o texto original continua intacto).
-   unica excecao: codigo, onde maiuscula/minuscula muda o significado */
+/* estetica: tudo em minusculo (so por CSS; o texto original continua intacto).
+   excecoes: posts e codigo */
 body { text-transform: lowercase; }
-pre, code, kbd, samp, .highlight, .mermaid { text-transform: none; }
+.post, .toc-side, pre, code, kbd, samp, .highlight, .mermaid { text-transform: none; }
 
 /* notas laterais (telas largas): ficam na margem direita, alinhadas com a chamada */
 .post { position: relative; }

@@ -6,6 +6,9 @@ author: Anayara Yarana
 
 permalink: /:year/:month/:day/:title:output_ext
 
+include:
+  - .well-known
+
 exclude:
   - README.md
   - LICENSE
